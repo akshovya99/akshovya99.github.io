@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Akshovya Shrestha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+  /* Layout: one centred column. Sticky top bar, centred hero with a 3D figure, then slash-titled sections separated by space, not boxes. Black on white, nothing in between. */
+  :root {
+    --bg: #ffffff;
+    --fg: #000000;
+    --mid: #595959;
+    --line: #c4c4c4;
+    --font: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --t: 22px;
+    --b: 13px;
+    --s: 12px;
+    --l: 11px;
+    color-scheme: light;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  :root[data-theme="dark"] { --bg: #000000; --fg: #ffffff; --mid: #a8a8a8; --line: #3a3a3a; color-scheme: dark; }
+  *, *::before, *::after { box-sizing: border-box; border-radius: 0; box-shadow: none; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font-family: var(--font); font-size: var(--b); font-weight: 400; line-height: 1.75;
+  }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 20; }
+  ::selection { background: var(--fg); color: var(--bg); }
+  :focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+  a { color: var(--fg); text-decoration-color: var(--fg); text-underline-offset: 3px; }
+  p, h1, h2, h3, figure, dl, dd, ul { margin: 0; }
+  ul { padding: 0; list-style: none; }
+  b, strong { font-weight: 600; }
+  .wrap { max-width: 960px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .skip { position: absolute; left: -9999px; top: 0; background: var(--fg); color: var(--bg); padding: 6px 10px; z-index: 30; }
+  .skip:focus { left: 16px; top: 16px; }
+
+  /* top bar */
+  .top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); border-bottom: 1px solid var(--fg); }
+  .top-in { display: flex; justify-content: space-between; align-items: center; gap: 12px 32px; padding-block: 16px; font-size: var(--s); }
+  .brand { font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .links { display: flex; gap: 28px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+  .links::-webkit-scrollbar { display: none; }
+  .links a { text-decoration: none; padding: 2px 0; border-bottom: 1px solid transparent; }
+  .links a:hover { border-bottom-color: var(--fg); }
+
+  /* theme switch */
+  .tg { display: inline-flex; align-items: center; gap: 10px; font: inherit; font-size: var(--s); color: var(--mid); background: none; border: 0; padding: 4px 0; cursor: pointer; white-space: nowrap; }
+  .tg:hover { color: var(--fg); }
+  .tg .ti { width: 14px; height: 14px; display: block; flex: none; }
+  .tg .box { position: relative; width: 26px; height: 14px; border: 1px solid var(--fg); flex: none; }
+  .tg .box::before { content: ""; position: absolute; top: 2px; left: 2px; width: 8px; height: 8px; background: var(--fg); transition: transform .08s linear; }
+  .tg[aria-checked="true"] .box::before { transform: translateX(12px); }
+
+  /* buttons and inputs */
+  .btn {
+    font: inherit; font-size: var(--s); font-weight: 500; line-height: 1.4; color: var(--fg); background: var(--bg);
+    border: 1px solid var(--mid); padding: 10px 18px; cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn:hover, .btn[aria-pressed="true"], .btn[aria-selected="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .btn.pri { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .btn.pri:hover { background: var(--bg); color: var(--fg); }
+  .btn.sm { font-size: var(--l); padding: 4px 12px; }
+  .btn:disabled { opacity: .4; cursor: not-allowed; }
+  .btn:disabled:hover { background: var(--bg); color: var(--fg); border-color: var(--mid); }
+  .in { width: 100%; font: inherit; font-size: var(--b); color: var(--fg); background: var(--bg); border: 1px solid var(--fg); padding: 10px 12px; -webkit-appearance: none; appearance: none; }
+  .in::placeholder { color: var(--fg); opacity: .55; }
+  .in::-webkit-search-cancel-button { -webkit-appearance: none; }
+  textarea.in { resize: vertical; font-size: var(--s); line-height: 1.5; }
+  .lab { font-size: var(--l); text-transform: uppercase; letter-spacing: .08em; }
+  input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 18px; margin: 0; background: transparent; cursor: pointer; }
+  input[type="range"]::-webkit-slider-runnable-track { height: 1px; background: var(--fg); }
+  input[type="range"]::-moz-range-track { height: 1px; background: var(--fg); }
+  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 10px; height: 14px; margin-top: -7px; background: var(--fg); border: 0; border-radius: 0; }
+  input[type="range"]::-moz-range-thumb { width: 10px; height: 14px; background: var(--fg); border: 0; border-radius: 0; }
+
+  /* hero */
+  .hero { display: grid; justify-items: center; padding: 144px 0 24px; text-align: center; }
+  .hero-text { display: grid; gap: 28px; justify-items: center; min-width: 0; max-width: 62ch; }
+  h1 { font-size: var(--t); font-weight: 600; line-height: 1.3; min-height: 1.3em; }
+  .cursor { display: inline-block; width: .55ch; height: 1.05em; margin-left: 2px; background: var(--fg); vertical-align: -0.16em; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .lead { max-width: 60ch; }
+  .acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .status { display: grid; gap: 4px; font-size: var(--s); justify-items: center; }
+  .st { display: inline-flex; align-items: center; gap: 8px; }
+  .dot { display: inline-block; width: 8px; height: 8px; background: var(--fg); flex: none; }
+  .dot.off { background: transparent; border: 1px solid var(--fg); }
+  .addr { font-size: var(--s); overflow-wrap: anywhere; }
+
+  /* hero two columns */
+  .hero { grid-template-columns: minmax(0, 1fr) auto; column-gap: 72px; align-items: center; justify-items: stretch; text-align: left; }
+  .hero-text { justify-items: start; max-width: 60ch; }
+  .hero .acts, .hero .status { justify-content: flex-start; justify-items: start; }
+  .portrait { grid-column: 2; grid-row: 1; }
+  .hero-text { grid-column: 1; grid-row: 1; }
+  .icons { display: flex; flex-wrap: wrap; gap: 10px; }
+  .ib { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 1px solid var(--mid); color: var(--fg); background: var(--bg); }
+  .ib:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .ib svg, .btn svg { width: 18px; height: 18px; fill: currentColor; display: block; }
+  .btn.ic { display: inline-flex; align-items: center; gap: 8px; }
+  .btn.ic svg { width: 14px; height: 14px; }
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: minmax(0, 1fr); row-gap: 40px; justify-items: center; }
+    .portrait { grid-column: 1; grid-row: 1; }
+    .hero-text { grid-column: 1; grid-row: 2; }
+  }
+
+  /* portrait */
+  .portrait { position: relative; width: min(100%, 340px); aspect-ratio: 64 / 85; touch-action: pan-y; cursor: crosshair; }
+  .portrait canvas { width: 100%; height: 100%; display: block; }
+
+  /* sections */
+  .sec { padding-top: 128px; }
+  h2 { font-size: var(--t); font-weight: 600; line-height: 1.3; margin-bottom: 48px; }
+  h2 .sl { margin-right: .7ch; }
+  .rv { transition: opacity .7s ease, transform .7s ease; }
+  .pre { opacity: 0; transform: translateY(18px); }
+
+  .about { display: grid; gap: 20px; max-width: 66ch; }
+  .kv { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 10px 24px; margin-top: 48px; }
+  .kv dt { font-size: var(--s); }
+  .kv dd { min-width: 0; overflow-wrap: anywhere; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+  .tags span { border: 1px solid var(--fg); padding: 2px 10px; font-size: var(--s); }
+
+  /* tabs */
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; }
+  .tp-h { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 24px; }
+  .tp-h b { font-size: 14px; }
+  .sub { font-size: var(--s); }
+  .bul { margin-top: 20px; display: grid; gap: 10px; max-width: 70ch; }
+  .bul li { position: relative; padding-left: 20px; }
+  .bul li::before { content: ">"; position: absolute; left: 0; font-weight: 600; }
+
+  /* publications */
+  .tool { display: grid; gap: 20px; margin-bottom: 32px; }
+  .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .chips .lab { min-width: 64px; }
+  .count { font-size: var(--s); font-variant-numeric: tabular-nums; }
+  .tool-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  .item { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 40px; padding: 36px 0; border-top: 1px dotted var(--fg); }
+  .meta { display: flex; flex-direction: column; font-size: var(--s); line-height: 1.6; }
+  .t { font-size: var(--b); font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
+  .body { min-width: 0; }
+  .au, .ve { margin-top: 6px; font-size: var(--s); overflow-wrap: anywhere; }
+  .hash { margin-top: 12px; font-size: var(--l); display: flex; flex-wrap: wrap; gap: 0 14px; }
+  .item .acts { justify-content: flex-start; gap: 8px; margin-top: 20px; }
+  .abs { margin-top: 20px; padding-left: 20px; border-left: 1px solid var(--fg); font-size: var(--s); }
+  .bibbox { margin-top: 20px; display: grid; gap: 12px; justify-items: start; }
+  .bib { margin: 0; width: 100%; overflow-x: auto; padding: 16px; border: 1px solid var(--fg); font-family: var(--font); font-size: var(--s); line-height: 1.5; }
+  .empty { padding: 36px 0; border-top: 1px dotted var(--fg); }
+  .linkbtn { font: inherit; background: none; border: 0; padding: 0; color: var(--fg); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .note { margin-top: 24px; font-size: var(--l); }
+
+  /* projects */
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .card { border: 1px solid var(--fg); padding: 28px; display: grid; gap: 14px; align-content: start; min-width: 0; }
+  .card:hover { outline: 1px solid var(--fg); outline-offset: -5px; }
+  .card h3 { font-size: 14px; font-weight: 600; }
+  .card .stack { font-size: var(--l); }
+  .card .acts { justify-content: flex-start; gap: 8px; margin-top: 4px; }
+  .stline { display: flex; justify-content: space-between; font-size: var(--l); text-transform: uppercase; letter-spacing: .08em; }
+
+  /* robot clips inside the project card */
+  .vidwrap { display: grid; gap: 14px; justify-items: start; }
+  .vidwrap .mini { width: 100%; }
+  .mini[hidden] { display: none; }
+  .mini { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .mini figure { margin: 0; display: grid; gap: 6px; min-width: 0; }
+  .mini video { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: contain; background: #000; border: 1px solid var(--line); cursor: pointer; }
+  .mini figcaption { font-size: var(--l); color: var(--mid); }
+
+  /* education, contact */
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 64px; }
+  .two h3 { font-size: var(--s); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 16px; font-weight: 600; }
+  .list { display: grid; gap: 10px; }
+  .big { font-size: var(--t); font-weight: 600; line-height: 1.35; max-width: 28ch; }
+  .contact { display: grid; gap: 28px; justify-items: start; }
+  footer { margin-top: 128px; padding: 32px 0 40px; border-top: 1px solid var(--fg); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; font-size: var(--l); }
+
+  /* copy fallback */
+  .fb { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; background: var(--bg); border-top: 1px solid var(--fg); padding: 16px max(16px, env(safe-area-inset-left, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 10px; }
+
+  @media (max-width: 760px) {
+    .top-in { flex-wrap: wrap; }
+    .links { width: 100%; gap: 22px; order: 3; }
+    .tg { order: 2; }
+    .hero { padding-top: 88px; }
+    .sec { padding-top: 96px; }
+    h2 { margin-bottom: 36px; }
+    .grid2, .two { grid-template-columns: minmax(0, 1fr); }
+    .item { grid-template-columns: minmax(0, 1fr); row-gap: 10px; padding: 28px 0; }
+    .meta { flex-direction: row; gap: 0 14px; }
+    .kv { grid-template-columns: 96px minmax(0, 1fr); gap: 8px 16px; }
+    .card { padding: 22px; }
+    footer { margin-top: 96px; }
+  }
+  /* ---- greys: black for action and emphasis, grey for secondary text and lines ---- */
+  .top { border-bottom-color: var(--line); }
+  footer { border-top-color: var(--line); color: var(--mid); }
+  .item, .empty { border-top: 1px solid var(--line); }
+  .card { border-color: var(--line); }
+  .card:hover { outline: 0; border-color: var(--fg); }
+  .tags span, .bib { border-color: var(--line); }
+  .abs { border-left-color: var(--line); }
+  .in { border-color: var(--mid); }
+  .in::placeholder { color: var(--mid); opacity: 1; }
+  .links a { color: var(--mid); }
+  .links a:hover { color: var(--fg); border-bottom-color: var(--fg); }
+  .sub, .ve, .meta, .lab, .count, .hash, .card .stack, .stline, .note, .kv dt, .addr { color: var(--mid); }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .rv { transition: none; }
+    .cursor { animation: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top">~/akshovya-shrestha</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#about">about</a>
+      <a href="#experience">experience</a>
+      <a href="#publications">publications</a>
+      <a href="#projects">projects</a>
+      <a href="#education">education</a>
+      <a href="#contact">contact</a>
+    </nav>
+    <button class="tg" id="theme" type="button" role="switch" aria-checked="false" aria-label="Dark theme"><svg class="ti" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3"/></svg><span class="box" aria-hidden="true"></span><svg class="ti" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M13 9.5A5.5 5.5 0 0 1 6.5 3 5.5 5.5 0 1 0 13 9.5z"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap">
+
+  <section class="hero" aria-label="Introduction">
+    <div class="portrait" id="portrait" role="img" aria-label="Halftone portrait of Akshovya Shrestha. Move the cursor over it and the dots scatter."><canvas></canvas></div>
+    <div class="hero-text">
+    <h1 aria-label="hi, akshovya here."><span id="typed">hi, akshovya here.</span><span class="cursor" aria-hidden="true"></span></h1>
+    <p class="lead">Undergraduate researcher in Smart Computing at Kyungdong University Global. I work on lightweight machine learning and IoT: air-quality prediction, edge AI on microcontrollers, and low-cost health monitoring.</p>
+    <div class="acts">
+      <a class="btn" href="https://github.com/akshovya99" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a class="btn" href="https://scholar.google.com/citations?user=-DZ9nbwAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a>
+      <a class="btn" href="https://www.linkedin.com/in/akshovya-shrestha-9b6b00236" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      <a class="btn" href="https://www.researchgate.net/profile/Akshovya-Shrestha" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a>
+    </div>
+    <div class="status">
+      <span class="st"><i class="dot"></i>building a distributed ESP32-S3 cluster for edge AI inference</span>
+      <span class="st"><i class="dot"></i>first-authored paper published in E-BPJ, 2026</span>
+      <span class="st"><i class="dot off"></i>B.S. expected February 2027</span>
+    </div>
+    <div class="acts">
+      <button class="btn pri" type="button" data-copy-email>Say hi</button>
+    </div>
+    <p class="addr">akshovya03@gmail.com</p>
+    </div>
+  </section>
+
+  <section class="sec" id="about">
+    <h2 class="rv"><span class="sl">/</span>about me</h2>
+    <div class="about rv">
+      <p>I'm a Smart Computing student at Kyungdong University Global in South Korea, graduating in February 2027, and I've worked as an undergraduate researcher since January 2025. My work sits where machine learning meets small, cheap hardware: air-quality prediction from minimal sensors, microcontroller clusters for edge inference, and low-cost IoT health monitoring.</p>
+      <p>I first-authored a study that predicts urban PM2.5 and PM10 across Seoul and presented it orally at AicE-Bs2026 in Sokcho. I also build the hardware side myself: firmware, sensors, and the embedded models that run on them. Before computing, I worked as a graphic designer in Kathmandu.</p>
+    </div>
+    <div class="tags rv">
+      <span>C/C++</span><span>Python</span><span>SQL</span><span>JavaScript</span><span>Git</span><span>Flask</span><span>Linux</span><span>PyTorch</span><span>Scikit-learn</span><span>OpenCV</span><span>Pandas</span><span>NumPy</span><span>ESP-DSP</span><span>CMSIS-NN</span><span>INT8 quantization</span><span>ESP32</span><span>Raspberry Pi</span><span>IMU</span>
+    </div>
+    <dl class="kv rv">
+      <dt>now</dt><dd>ESP32-S3 edge AI cluster (SPI vs ESP-NOW); extending the air-quality study into a full journal article</dd>
+      <dt>supervisor</dt><dd>Dr. Khadak Singh Bhandari</dd>
+      <dt>based in</dt><dd>Gangwon-do, South Korea</dd>
+      <dt>languages</dt><dd>English (IELTS Academic, Band 7), Korean (TOPIK Level 2), Nepali (native), Hindi (working)</dd>
+    </dl>
+  </section>
+
+  <section class="sec" id="experience">
+    <h2 class="rv"><span class="sl">/</span>experience</h2>
+    <div class="rv">
+      <div class="tabs" role="tablist" aria-label="Positions">
+        <button class="btn" type="button" role="tab" id="tab-0" aria-controls="tp-0" aria-selected="true" tabindex="0">Researcher</button>
+        <button class="btn" type="button" role="tab" id="tab-1" aria-controls="tp-1" aria-selected="false" tabindex="-1">Graphic designer</button>
+      </div>
+      <div id="tp-0" role="tabpanel" aria-labelledby="tab-0">
+        <div class="tp-h"><b>Undergraduate Researcher, Kyungdong University Global</b><span class="sub">JAN 2025 – PRESENT</span></div>
+        <p class="sub" style="margin-top:6px">Department of Smart Computing · Supervisor: Dr. Khadak Singh Bhandari</p>
+        <ul class="bul">
+          <li>First-authored a study predicting urban PM2.5/PM10 from 18,300 records across 50 government monitoring stations in Seoul (366 days, 2024), combined with wind speed and humidity from the Open-Meteo API. Led data collection, modeling and the manuscript.</li>
+          <li>Presented orally at AicE-Bs2026 in Sokcho (June 4–6, 2026); published in E-BPJ.</li>
+          <li>Designing and building a distributed ESP32-S3 microcontroller cluster for edge AI inference, comparing wired (SPI) and wireless (ESP-NOW) interconnect topologies for offline plant disease image classification.</li>
+          <li>Extending the accepted air-quality study into a full journal article that benchmarks four ML models on accuracy, spatial generalization and real edge-device deployment, to find the best model for minimal-sensor environments.</li>
+          <li>Developed a prototype edge IoT heart-rate and SpO₂ monitor (ESP32, MQTT, Raspberry Pi, Isolation Forest alerts) and co-authored a paper on its design.</li>
+        </ul>
+      </div>
+      <div id="tp-1" role="tabpanel" aria-labelledby="tab-1" hidden>
+        <div class="tp-h"><b>Graphic Designer, White Cloud Nepal</b><span class="sub">MAY 2021 – MAY 2022</span></div>
+        <p class="sub" style="margin-top:6px">Kathmandu, Nepal</p>
+        <ul class="bul">
+          <li>Designed and delivered logos, marketing collateral and UI concepts in Adobe Photoshop and Illustrator.</li>
+          <li>Worked with cross-functional teams to ship client work on tight timelines.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="publications">
+    <h2 class="rv"><span class="sl">/</span>publications</h2>
+    <div class="tool rv">
+      <label class="lab" for="q" style="display:none">Search</label>
+      <input class="in" id="q" type="search" placeholder="search title, author, venue (press /)" autocomplete="off" spellcheck="false" aria-keyshortcuts="/">
+      <div class="chips" id="chips-type" role="group" aria-label="Type">
+        <span class="lab">type</span>
+        <button class="btn sm" type="button" data-type="all" aria-pressed="true">All</button>
+        <button class="btn sm" type="button" data-type="paper" aria-pressed="false">Papers</button>
+        <button class="btn sm" type="button" data-type="conference" aria-pressed="false">Conferences</button>
+        <button class="btn sm" type="button" data-type="preprint" aria-pressed="false">Preprints</button>
+      </div>
+      <div class="chips" id="chips-topic" role="group" aria-label="Topic">
+        <span class="lab">topic</span>
+        <button class="btn sm" type="button" data-topic="all" aria-pressed="true">All</button>
+        <button class="btn sm" type="button" data-topic="airq" aria-pressed="false">Air quality</button>
+        <button class="btn sm" type="button" data-topic="iot" aria-pressed="false">IoT &amp; edge</button>
+        <button class="btn sm" type="button" data-topic="ml" aria-pressed="false">Machine learning</button>
+      </div>
+      <div class="tool-foot">
+        <span class="count" id="count" aria-live="polite">3 of 3 shown</span>
+        <button class="btn sm" type="button" id="copy-all">Copy BibTeX (3)</button>
+      </div>
+    </div>
+    <div id="pubs"></div>
+    <p class="empty" id="pubs-empty" hidden>No publications match. <button class="linkbtn" type="button" id="reset">Reset filters</button></p>
+    <p class="note">My name is in bold. Full author lists are on the linked pages.</p>
+  </section>
+
+  <section class="sec" id="projects">
+    <h2 class="rv"><span class="sl">/</span>projects</h2>
+    <div class="grid2" id="projs"></div>
+  </section>
+
+  <section class="sec" id="education">
+    <h2 class="rv"><span class="sl">/</span>education</h2>
+    <div class="two rv">
+      <div>
+        <h3>School</h3>
+        <div class="list">
+          <p><b>Kyungdong University Global</b><br>B.S. in Smart Computing (Computer Engineering)<br>Gangwon-do, South Korea<br>Mar 2023 – Feb 2027 (expected)</p>
+          <p class="sub">Cumulative GPA 3.78 / 4.50 · class rank 23 of 451</p>
+        </div>
+      </div>
+      <div>
+        <h3>Languages</h3>
+        <ul class="bul" style="margin-top:0">
+          <li>English: IELTS Academic, Band 7 (October 2026)</li>
+          <li>Korean: TOPIK Level 2 (April 2026)</li>
+          <li>Nepali: native</li>
+          <li>Hindi: working proficiency</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="contact">
+    <h2 class="rv"><span class="sl">/</span>contact</h2>
+    <div class="contact rv">
+      <p class="big">Let's talk about research, edge AI or IoT.</p>
+      <div class="acts" style="justify-content:flex-start">
+        <button class="btn pri" type="button" data-copy-email>Copy email</button>
+        <a class="btn" href="https://github.com/akshovya99" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a class="btn" href="https://scholar.google.com/citations?user=-DZ9nbwAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a>
+        <a class="btn" href="https://www.linkedin.com/in/akshovya-shrestha-9b6b00236" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a class="btn" href="https://www.researchgate.net/profile/Akshovya-Shrestha" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a>
+      </div>
+      <dl class="kv" style="margin-top:0">
+        <dt>email</dt><dd>akshovya03@gmail.com</dd>
+        <dt>location</dt><dd>Gangwon-do, South Korea (UTC+9)</dd>
+      </dl>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px">
+    <span>© 2026 Akshovya Shrestha</span>
+    <span>Last updated 2026-12-01</span>
+  </div>
+</footer>
+
+<div class="fb" id="fb" hidden>
+  <label class="lab" for="fbt">Copy was blocked here. Select the text below and copy it.</label>
+  <textarea class="in" id="fbt" rows="5" readonly></textarea>
+  <div><button class="btn sm" type="button" id="fb-close">Close</button></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var EMAIL = 'akshovya03@gmail.com';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  /* ---------- theme switch ---------- */
+  var tg = $('#theme');
+  function curTheme() { return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
+  function setTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    tg.setAttribute('aria-checked', String(t === 'dark'));
+  }
+  tg.setAttribute('aria-checked', String(curTheme() === 'dark'));
+  tg.addEventListener('click', function () { setTheme(curTheme() === 'dark' ? 'light' : 'dark'); });
+
+  /* ---------- data ---------- */
+  var PUBS = [
+    { kind: 'proceedings', type: 'paper', topics: ['airq', 'ml'], year: 2026, bib: 'article', key: 'shrestha2026airquality',
+      authors: 'Shrestha, Akshovya and others', title: 'A Lightweight Machine Learning Framework for Urban Air Quality Prediction',
+      venue: 'Environment-Behaviour Proceedings Journal (E-BPJ), vol. 11, no. 37', doi: '10.21834/e-bpj.v11i37.7953',
+      au: '<b>A. Shrestha</b>, et al.', ve: 'Environment-Behaviour Proceedings Journal (E-BPJ), vol. 11, no. 37, 2026. Presented orally at AicE-Bs2026, Sokcho, South Korea, June 4–6, 2026.',
+      links: [['DOI', 'https://doi.org/10.21834/e-bpj.v11i37.7953']],
+      abs: 'Predicts urban PM2.5 and PM10 from 18,300 records across 50 government monitoring stations in Seoul (366 days, 2024), combined with wind speed and humidity from the Open-Meteo API.' },
+    { kind: 'conference', type: 'conference', topics: ['iot', 'ml'], year: 2026, bib: 'misc', key: 'shrestha2026edgeiot',
+      authors: 'Shrestha, Akshovya and others', title: 'Design and Implementation of a Low-Cost Edge-First IoT System for Heart-Rate and SpO2 Monitoring with Isolation Forest Alerts',
+      venue: 'KICS Fall Conference 2026, Hongcheon, Korea', note: 'Accepted for oral presentation, November 2026',
+      au: '<b>A. Shrestha</b>, et al.', ve: 'KICS Fall Conference 2026, Hongcheon, Korea, November 2026. Accepted for oral presentation.',
+      links: [['ResearchGate', 'https://www.researchgate.net/publication/415933533']],
+      abs: 'A low-cost edge-first system for heart-rate and SpO2 monitoring built from an ESP32, MQTT and a Raspberry Pi, with Isolation Forest alerts. The prototype is described in the cardiac monitoring project below.' },
+    { kind: 'preprint', type: 'preprint', topics: ['airq', 'ml'], year: 2026, bib: 'misc', key: 'shrestha2026pm',
+      authors: 'Shrestha, Akshovya and others', title: 'Contemporaneous PM Cross-Estimation in Seoul: Minimal Features, Models & Deployment Trade-offs',
+      venue: 'AjE-Bs, under review', note: 'Under review',
+      au: '<b>A. Shrestha</b>, et al.', ve: 'AjE-Bs, under review, 2026. Preprint on ResearchGate.',
+      links: [['Preprint', 'https://www.researchgate.net/publication/415198908']],
+      abs: 'Benchmarks four ML models on accuracy, spatial generalization and real edge-device deployment, to identify the best model choice for minimal-sensor environments.' }
+  ];
+  var TOPIC = { airq: 'air-quality', iot: 'iot', ml: 'machine-learning' };
+
+  var PROJS = [
+    { tag: 'IoT · edge AI', d: 'A $110 real-time cardiac monitor: ESP32 nodes with an AD8232 ECG sensor and a MAX30102 pulse oximeter, and a Raspberry Pi 4 edge broker that runs an Isolation Forest to flag anomalies. Live Flask dashboard with 500 ms ECG refresh, ThingSpeak logging, SMTP alerts and sub-200 ms end-to-end MQTT latency.', name: 'Edge-Cloud AI-Based IoT Cardiac Monitoring', s: 'C++ · ESP32 · MQTT · Raspberry Pi · scikit-learn · Flask', l: [['Code', 'https://github.com/akshovya99/Cardiac-monitoring-system-']] },
+    { tag: 'Computer vision · audio', d: 'A Flask-based passwordless login that combines face and voice verification. Uses FaceNet embeddings and SpeechBrain ECAPA-TDNN speaker identification, with dual-threshold cosine-similarity matching against enrolled templates.', name: 'Multi-Modal Biometric Authentication', s: 'Python · Flask · PyTorch · FaceNet · SpeechBrain', l: [['Code', 'https://github.com/akshovya99/multi-modal-biometric-authentication']] },
+    { tag: 'Robotics · control', d: 'A two-wheeled inverted-pendulum robot built through three structural iterations. A Kalman filter fuses MPU6050 accelerometer and gyroscope data, and a 5 ms interrupt-driven loop runs nested PID/PD control for balance, speed and steering, with encoder odometry and Bluetooth control.', name: 'Self-Balancing Robot System', vids: [['videos/gen-1.mp4', 'Gen 1'], ['videos/gen-2.mp4', 'Gen 2'], ['videos/gen-3.mp4', 'Gen 3']], s: 'Arduino C++ · MPU6050 · Kalman filter · PID', l: [['Code', 'https://github.com/akshovya99/Self-Balancing-Robot-3']] },
+    { tag: 'Reinforcement learning', d: 'An interactive browser simulation of a cart-mounted 3-link inverted pendulum with Lagrangian dynamics, RK4 integration and 50 Hz control. Double DQN written from scratch in vanilla JavaScript, with DQfD pretraining from LQR demonstrations. Pretrained policies balance a full 500-step episode in roughly 15–40% of test runs.', name: '3-DOF Inverted Pendulum on a Cart: RL Balance Control', s: 'JavaScript · Double DQN · DQfD · RK4', l: [['Live demo', 'https://akshovya99.github.io/triple-pendulum-lab/'], ['Code', 'https://github.com/akshovya99/triple-pendulum-lab']] }
+  ];
+
+  /* ---------- render ---------- */
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function linksHTML(ls) {
+    return ls.map(function (l) { return '<a class="btn sm' + (l[2] ? ' pri' : '') + '" href="' + esc(l[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(l[0]) + ' ↗</a>'; }).join('');
+  }
+  $('#pubs').innerHTML = PUBS.map(function (p, i) {
+    return '<article class="item" data-i="' + i + '"><div class="meta"><span>' + p.year + '</span><span>' + p.kind + '</span></div><div class="body">' +
+      '<h3 class="t">' + esc(p.title) + '</h3><p class="au">' + p.au + '</p><p class="ve">' + p.ve + '</p>' +
+      '<p class="hash">' + p.topics.map(function (t) { return '<span>#' + TOPIC[t] + '</span>'; }).join('') + '</p>' +
+      '<div class="acts">' + linksHTML(p.links) +
+      '<button class="btn sm" type="button" data-act="abs" aria-expanded="false">Summary</button>' +
+      '<button class="btn sm" type="button" data-act="bib" aria-expanded="false">BibTeX</button></div>' +
+      '<p class="abs" hidden>' + esc(p.abs) + '</p>' +
+      '<div class="bibbox" hidden><pre class="bib"></pre><button class="btn sm" type="button" data-act="copybib">Copy BibTeX</button></div></div></article>';
+  }).join('');
+  $('#projs').innerHTML = PROJS.map(function (p) {
+    return '<article class="card rv"><div class="stline"><span>' + esc(p.tag) + '</span></div>' +
+      '<h3>' + esc(p.name) + '</h3><p>' + esc(p.d) + '</p>' + (p.vids ? '<div class="vidwrap"><button class="btn sm" type="button" data-act="vids" aria-expanded="false">Show videos</button><div class="mini" hidden>' + p.vids.map(function (v) { return '<figure><video src="' + v[0] + '" muted loop playsinline preload="none" tabindex="0" aria-label="Robot ' + v[1] + ', silent looping clip"></video><figcaption>' + v[1] + '</figcaption></figure>'; }).join('') + '</div></div>' : '') + '<p class="stack">' + esc(p.s) + '</p><div class="acts">' + linksHTML(p.l) + '</div></article>';
+  }).join('');
+
+  $('#projs').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act="vids"]'); if (!b) return;
+    var box = b.parentNode.querySelector('.mini'), open = box.hidden;
+    box.hidden = !open; b.setAttribute('aria-expanded', String(open)); b.textContent = open ? 'Hide videos' : 'Show videos';
+    box.querySelectorAll('video').forEach(function (v) { if (open) { v.preload = 'auto'; if (reduce || !('IntersectionObserver' in window)) v.setAttribute('controls', ''); } else v.pause(); });
+  });
+
+  /* ---------- silent looping clips: play while visible ---------- */
+  var clips = $$('.mini video');
+  clips.forEach(function (v) { v.muted = true; });
+  if (reduce || !('IntersectionObserver' in window)) {
+    clips.forEach(function (v) { v.setAttribute('controls', ''); });
+  } else {
+    var cio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () { v.setAttribute('controls', ''); }); }
+        else v.pause();
+      });
+    }, { threshold: 0.25 });
+    clips.forEach(function (v) {
+      cio.observe(v);
+      function toggle() { if (v.paused) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } else v.pause(); }
+      v.addEventListener('click', toggle);
+      v.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } });
+    });
+  }
+
+  /* ---------- publication filters ---------- */
+  var rows = $$('#pubs .item');
+  var f = { q: '', type: 'all', topic: 'all' };
+  rows.forEach(function (el, i) {
+    var p = PUBS[i];
+    el._text = (p.title + ' ' + p.authors + ' ' + p.venue + ' ' + p.year + ' ' + p.kind + ' ' + p.topics.join(' ')).toLowerCase();
+  });
+  var copyAllBtn = $('#copy-all');
+  function applyPubs() {
+    var terms = f.q.trim().toLowerCase().split(/\s+/).filter(Boolean), n = 0;
+    rows.forEach(function (el, i) {
+      var p = PUBS[i];
+      var ok = (f.type === 'all' || p.type === f.type) && (f.topic === 'all' || p.topics.indexOf(f.topic) > -1) &&
+        terms.every(function (t) { return el._text.indexOf(t) > -1; });
+      el.hidden = !ok; if (ok) n++;
+    });
+    $('#count').textContent = n + ' of ' + PUBS.length + ' shown';
+    $('#pubs-empty').hidden = n !== 0;
+    if (copyAllBtn._t) copyAllBtn._orig = 'Copy BibTeX (' + n + ')'; else copyAllBtn.textContent = 'Copy BibTeX (' + n + ')';
+    copyAllBtn.disabled = n === 0;
+  }
+  function chipGroup(id, attr, key) {
+    $('#' + id).addEventListener('click', function (e) {
+      var b = e.target.closest('[' + attr + ']'); if (!b) return;
+      f[key] = b.getAttribute(attr);
+      $$('[' + attr + ']', this).forEach(function (c) { c.setAttribute('aria-pressed', String(c === b)); });
+      applyPubs();
+    });
+  }
+  chipGroup('chips-type', 'data-type', 'type');
+  chipGroup('chips-topic', 'data-topic', 'topic');
+  $('#q').addEventListener('input', function () { f.q = this.value; applyPubs(); });
+  $('#q').addEventListener('keydown', function (e) { if (e.key === 'Escape') { this.value = ''; f.q = ''; applyPubs(); } });
+  $('#reset').addEventListener('click', function () {
+    f = { q: '', type: 'all', topic: 'all' }; $('#q').value = '';
+    $$('[data-type],[data-topic]').forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-type') === 'all' || c.getAttribute('data-topic') === 'all')); });
+    applyPubs();
+  });
+  document.addEventListener('keydown', function (e) {
+    var tag = (document.activeElement && document.activeElement.tagName) || '';
+    if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(tag)) {
+      e.preventDefault(); $('#q').focus(); $('#publications').scrollIntoView();
+    }
+  });
+  applyPubs();
+
+  /* ---------- BibTeX and copying ---------- */
+  function pad(s) { while (s.length < 12) s += ' '; return s; }
+  function bibOf(p) {
+    var field = { inproceedings: 'booktitle', article: 'journal', misc: 'howpublished' }[p.bib];
+    var r = [['author', p.authors], ['title', '{' + p.title + '}'], [field, p.venue], ['year', String(p.year)]];
+    if (p.doi) r.push(['doi', p.doi]);
+    if (p.note) r.push(['note', p.note]);
+    return '@' + p.bib + '{' + p.key + ',\n' + r.map(function (x) { return '  ' + pad(x[0]) + ' = {' + x[1] + '}'; }).join(',\n') + '\n}';
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand('copy'); document.body.removeChild(ta); return ok;
+    } catch (e) { return false; }
+  }
+  function flash(btn, label) {
+    if (!btn._t) btn._orig = btn.textContent;
+    btn.textContent = label; clearTimeout(btn._t);
+    btn._t = setTimeout(function () { btn.textContent = btn._orig; btn._t = null; }, 1600);
+  }
+  function copyText(text, btn, ok) {
+    function done(good) {
+      if (good) flash(btn, ok);
+      else { flash(btn, 'Select and copy'); $('#fb').hidden = false; $('#fbt').value = text; $('#fbt').focus(); $('#fbt').select(); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(legacyCopy(text)); });
+    else done(legacyCopy(text));
+  }
+  $('#fb-close').addEventListener('click', function () { $('#fb').hidden = true; });
+  $$('[data-copy-email]').forEach(function (b) { b.addEventListener('click', function () { copyText(EMAIL, b, 'Copied'); }); });
+  copyAllBtn.addEventListener('click', function () {
+    var v = PUBS.filter(function (p, i) { return !rows[i].hidden; });
+    if (v.length) copyText(v.map(bibOf).join('\n\n'), copyAllBtn, 'Copied');
+  });
+  $('#pubs').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act]'); if (!b) return;
+    var item = b.closest('.item'), p = PUBS[+item.getAttribute('data-i')], a = b.getAttribute('data-act');
+    if (a === 'abs') { var el = $('.abs', item); el.hidden = !el.hidden; b.setAttribute('aria-expanded', String(!el.hidden)); }
+    else if (a === 'bib') { var box = $('.bibbox', item); if (box.hidden) $('.bib', box).textContent = bibOf(p); box.hidden = !box.hidden; b.setAttribute('aria-expanded', String(!box.hidden)); }
+    else if (a === 'copybib') copyText(bibOf(p), b, 'Copied');
+  });
+
+  /* ---------- experience tabs ---------- */
+  var tabs = $$('[role="tab"]');
+  function selectTab(i, focus) {
+    tabs.forEach(function (t, k) {
+      var on = k === i;
+      t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+      $('#' + t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tabs[i].focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { selectTab(i); });
+    t.addEventListener('keydown', function (e) {
+      var k = e.key, j = i;
+      if (k === 'ArrowRight') j = (i + 1) % tabs.length; else if (k === 'ArrowLeft') j = (i + tabs.length - 1) % tabs.length;
+      else if (k === 'Home') j = 0; else if (k === 'End') j = tabs.length - 1; else return;
+      e.preventDefault(); selectTab(j, true);
+    });
+  });
+
+  /* ---------- halftone portrait ---------- */
+  (function () {
+    var host = $('#portrait'); if (!host) return;
+    var cv = host.querySelector('canvas'), cx = cv.getContext('2d');
+    var W = 64, H = 85, raw = atob('0wDTANQA1ADUANQA1ADUANQA1ADXANQA1ADUANcA1wDXANcA3ADIAK0AqADjAOEA4ADfANwA3wDgAOEA4wDjAOMA4wDjAOQA5wDkAOQA5ADkAOMA4ADgAOAA3wDfANwA3wDfANwA3ADcANwA2wDbANsA2wDZANkA2ADYANgA1wCoAKYApQCoAKYAqACoAKkAqwCrAKsArgCxALEAswC0ALQArgC0AL8ArgCfAOcA5ADjAOEA4ADhAOMA5ADnAOcA6ADoAOgA6ADpAOkA6QDpAOgA6ADkAOMA4wDhAOMA4QDhAOEA4QDgAOAA4ADgAN8A3wDfANwA3ADcANsA2QDZALAAsACwALMAswCxALQAtAC1ALcAtwC5ALkAuQC5ALkAuQC0AKEAsQCoAIQA4wDjAOMA4ADgAOAA4QDhAOMA4wDhAOEA4wDkAOQA5ADkAOMA4QDgAN8A2wDZANgA2ADUANQA0wDTANMA0wDTANMA1ADUANMA0wDRANEA0ADQANAAoQChAJ8AnQCfAJwAnACaAJkAmQCWAJMAkQCOAI0AiQCHAIIAjQCoAKQAsADPANEA0ADQANAA0QDQANMA0QDUANEA1ADXANcA2ADXANQA1ADXANQA1wDUANQA0wDUANQA1wDUANcA1wDXANMA0wDRANEA0QDRANEA0ADQANAAzQCDAIIAggB/AIIAggCDAIIAggB/AIIAfwCCAIIAggCCAIMAhACJAIsAhwCYAK0AqwCuAKkAqwCtAKsAqwCpAKkAsACtAK0ArQCtAKkArQCrALEArQCwAK0ApgCiAJ8AnACZAJoAmgCZAJgAlgCWAJYAlgCYAJYAlgCVAJUAkwCQAH8AggCEAIQAhgCGAIkAiwCNAJAAkwCVAJYAnACfAKIApACkAKIApACmALQAwADAAMMAwwDEAMQAyADFAMMAwAC/AMAAvwC9AMAAwwDDAL8AuQCtAKkAqACrALAAswC0ALUAtwC1ALcAtwC7ALcAtQC1ALQAswCxALEAsQCwAK4AxADHAMoAzQDQANMA1ADZANwA4ADhAOMA5ADoAOkA6wDrAOsA6wDuAOwA8ADzAPMA8QDuAPEA/AD5APkA/wD/AP8A/wD/AP8A8wDHALcAvADTAP8A+ADxAPYA+AD4APQA9ADzAPEA8QDxAPAA8ADxAPEA8ADwAO4A7gDuAOwA7ADcAN8A3wDgAOAA4ADhAOMA5ADkAOQA5wDoAOgA6ADpAOkA6QDoAOgA6ADkAOcA5ADhAPQA8AC7AKUApQB4AHsAkwCRAHoAaAA0ADEAKgAlACQAfgDsAP8A7gDrAOsA6wDpAOkA6ADpAOkA6ADoAOgA6ADnAOcA5wDkAOMA4wDjANsA2wDbANwA3wDgAOEA4wDkAOcA6ADoAOkA6QDrAOsA6wDrAOsA7ADrAOsA9gDwAPAAvwBWACEAMQBBADIAOgA1ACIAHgAfAEUAVgA0ACAAJAAkADQAfwDoAO4A7ADuAO4A7ADsAOsA6QDsAOsA6QDpAOkA6ADoAOgA5wDnAOQA3ADcAOAA4ADhAOMA4wDnAOcA6ADpAOkA6wDsAOwA7ADsAO4A7ADrAPQAygCTAJ8AZgATAAYACQANABAAIgAVABQAKAArAD8ATAArABkAFAAMAAgACAAIAIcA/ADuAPAA8ADwAOsA6ADsAOwA7ADsAOsA6wDpAOkA6QDoAOcA5wDfAN8A4QDjAOMA5ADkAOcA6ADpAOsA7B7sP+xg7n/unu677tfr8vD/nf8b/wD/A/8F/zL/Mf8K/wT/CP8D/wb/Hf8k/y3/NP8h/wz/Bv8I/xP/E/Yo2xrAIqLkhPRl8EXxI+sB6wDwAPAA7gDuAO4A7ADrAOsA6wDpAOgA6ADnAOAA4ADhAOMA4wDkAOcA6QDpAOsA6wvuLvBP8HDwkPCv8c3s6vT/0f8g/wD/Bf8E/yH/GP8i/xX/Cv8N/w3/Gf8k/y7/Nf83/zH/H/8P/xj/Iv8Z/yHuZdJFtDeVv3XuVekz8BHxAPAA8ADwAO4A7gDuAOwA6wDrAOkA6ADnAOcA4ADhAOQA5ADnAOcA6QDpAOsA7ADsGvA98F/xgfGh8MHx3/D88/9+/xD/EP8Z/xT/DP8G/wD/BP8J/wz/G/8u/yj/JP8k/yv/L/8h/xn/FP8M/wr/Cf8V5CjFO6ahhvNk8ULxH/EA8ADwAPEA8ADwAO4A7ADrAOsA6QDpAOgA6ADjAOMA5ADnAOgA6ADpAOsA6wDsBO4o8Ezwb/GQ8bLx0vDw//91/wf/Bv8J/xH/FP8Z/w3/AP8F/wT/Bf8a/yD/F/8i/zL/If8N/w//E/8T/wz/Bv8I/w/1BNdGt8OW8XTpUe4u8ArwAPEA8QDwAO4A7ADsAOsA6wDrAOkA6ADoAOQA5wDnAOgA6QDrAOsA7ADsAO4S8DbxWvF+86DzwvHi//+Q/wz/DP8K/wr/D/8Z/yL/Lf8n/yL/Ef8M/xr/Ff8n/0H/V/9X/z7/Gf8M/xD/DP8K/w//E/8R5xDHGKacg/Rg5zzzGPEA8QDxAPAA7gDuAOwA7ADrAOsA6QDoAOgA5wDoAOgA6QDpAOsA7ADsAO4A8B/xRPFp84zzr/TS9vPZ/zz/AP8T/wn/CP8N/x7/NP9M/0P/P/81/y3/Hv8h/y//Rv9P/y//NP8u/yT/E/8H/wf/AP8I/x74DdcAtTeS9G7rSvMl8QDxAPEA8QDwAO4A7gDsAOwA7ADrAOkA6QDnAOgA6QDpAOsA6wDsAO4A8AbwLPFS83fzm/S++eG5/5X/TP8M/xf/Lv8i/xT/Mv9x/4r/dP9S/0//c/88/yv/Mv8r/yj/KP8d/xf/Gf8a/xT/DP8A/wD/JP8N5xHENKGVff9Y8TLxDPMA8wDzAPEA8ADwAO4A7ADsAOsA6wDrAOgA6ADrAOsA6wDrAO4A8ADwEvE581/zhPCp/8218Cr/If8l/yT/FP8x/0n/Ov9P/4r/jf9//0z/bP+C/1b/Q/8h/xv/GP8M/wz/Cf8E/wr/KP80/xT/AP8I/xX2DNMorw+KjmX/P/AZ8wDzAPEA8QDwAO4A7gDuAOwA6wDrAOsA6QDpAOsA6wDsAOwA7gDwAPEe8UXzbPOS87f028T/Rv8t/x//If8o/z7/Sv9M/03/eP9+/2b/b/+N/3X/Wf9T/zT/F/8U/xT/DP8D/wP/Av8N/yX/K/8K/xL/AP8K4Q29BJgPctBL+CXwAPMA8QDxAPEA8ADuAO4A7ADrAOsA6wDpAOsA6QDsAOwA7gDwAPAC8SrwUfN48Z/xxPbp4/9P/yj/H/8b/zv/UP9F/0z/W/90/4b/av9//5b/d/9a/0X/P/8q/yT/Ef8S/wf/A/8E/yj/Ov9F/x7/H/8C/wfvJcoPpSF+k1j8MPMI8wDzAPEA8ADwAO4A7gDuAOwA6wDrAOgA6QDoAOsA7ADsAO4A7g3uNfFd84Tzq/DR8/fX/0L/IP8i/xn/Q/9N/0z/N/9N/3X/lv9+/7P/pf+K/2b/OP9I/0r/O/8r/xv/E/8N/wf/D/9q/4f/Qf8T/wn/Bv0V1xOxQorHY+g78xPzAPMA8QDwAPAA7gDuAO4A7ADsAOkA5wDoAOgA6wDrAOwA7gDwF/BA8GjxkPG38N75/8//PP8a/x7/If9a/zz/Sf9I/zL/iv93/6j/u/+r/7D/av8x/1T/av9a/1T/Sf80/zT/KP8U/yr/Yf9W/xH/Bf8G/wnkEL1wlt9u7EbxHvMA8QDxAPEA8ADuAO4A7gDrAOsA6QDnAOgA6QDpAOwA7ADsAPAh8Erwc/Gb88Px6vn/0P8u/xT/F/86/2H/Qv9T/0j/Ov93/1v/yP+5/8P/nP9g/1T/Yf9z/4L/bf9h/1P/TP9M/yj/Nf8e/x//Ev8F/wT/B/AMyXCh43nzUfMo8wDzAPEA8QDwAO4A7ADsAOsA6QDpAOcA6ADpAOkA7ADsAO4B7ivwVPF986bzzvP2+f/f/yL/D/8Q/1L/cf9T/0r/V/9U/03/nf+w/9H/v/+k/6L/b/+K/4v/of+c/47/f/9q/2X/Sv9U/2L/Rf8X/wz/Bv8G/AzULqzXhPZb8zLzCPMA8QDxAPAA7gDsAOsA6wDpAOkA6ADoAOkA6QDrAOsA7gruNPBe8YfzsPPZ8//5/9v/Ff8F/xj/Xf9x/1P/Zf90/2L/lf+x/63/k/+1/9j/rf+E/5r/tP+7/73/t/+1/6L/kP9w/1n/aP94/y//Ef8Z/wf/DN8Vt8SO+2TzO/MR8wDxAPAA7gDsAOwA7ADrAOkA6QDoAOgA6QDpAOsA6wDsE+498GfwkfO68+Pz//z/2/8M/wD/H/9W/3P/U/9d/13/e/+J/3z/of/R/8j/s/+u/5n/i/+8/8D/vP+i/4T/eP9d/1v/Wv9T/3v/TP8f/y//Cv8I6gPBopf/bvFE8xnxAPAA7gDuAO4A7ADsAOsA6QDwAOgA6ADpAOsA6wDsAOwb7kXwcPGa88Tz7fH//P/c/wz/AP9F/3X/Zv83/0P/SP8x/yj/L/9G/4r/rf+3/7n/ov+f/6H/pP+Q/2D/PP83/yj/Hv8g/zT/Wv9g/z//SP8f/wL0BMqZoP928UzzIfMA8QDwAO4A7ADuAOsA6ADwAMcA6ADoAOkA6wDsAOwA7iLuTfF48aLzzPP28//7/+T/F/8A/2j/mP9b/z//P/8h/x3/Hv8k/zL/TP93/5D/n/+c/5X/kP9+/2L/Rv9C/0b/N/8i/y3/P/9N/1n/YP97/zj/AP0M072p/3/xVPMp8QDxAPAA7gDuAOwA6wDnAPgAfADoAOgA6QDrAOwA7ADsKe5V8IDxqvPV8//z//z/3/8S/wD/fP+W/1D/Sf87/zv/P/86/zz/Q/9I/1v/c/+Q/53/k/+D/3D/Wf9P/1T/bP9v/2b/Wv9o/23/Yf98/6n/T/8A/xLc2LH7hvNb8zDxAPEA8QDwAO4A7ADrAOcA9gBwAOkA6QDrAOsA7ADrBO4w7lzwh/Gy8930//T/9v///zv/Av80/0X/b/9//4f/rv/E/7n/mP9v/1L/SP9v/5//qP+0/5r/VP9G/2D/lf/I/9f/xP+u/6L/jv9s/y3/Sf9M/wD/IuTwufaO82LzN/EA8QDxAPAA7gDsAOsA5wD2AG0A6ADpAOkA6wDrAOwK7jbuYvCO8bnx5PP/8//x////sP8k/xv/mf+o/5D/q//D/8j/vP+l/6b/nP96/zj/OP9s/1r/PP9Z/4b/pf+u/7n/yv+//7//sP+W/7D/YP8A/2X/GP8+6//A8ZXzafE98QDxAPAA7gDuAO4A6wDoAPMAXQDpAOkA6QDrAOwA7BDsPPBo8JTxwPPr8//z//T/9v/7/z7/Mf+Z/47/gv90/17/Tf9B/zv/VP+D/6H/TP9x/8X/k/86/53/k/9p/0z/UP9Z/1n/bf9m/3H/kf9v/0H/Wf8q/5jy/8fwm/Nv8UPxAPEA8ADuAOwA7gDpAOkA6QA/AOgA6ADoAOkA6wDsFexB7m7wmvDG8fHz//P/8//z////Tf8h/5D/pf9t/0L/Zf9F/wz/Hv9W/17/mf9o/3X/v/+t/1D/kP+R/1L/dP9C/yr/Zf+L/1r/bf+d/3f/Zf81/yj/s/j4zfOh83XxR/EA8ADwAO4A7ADsAOkA6QDgADIA6QDpAOkA6wDrAOsa7Ebuc+6f8Mvx9/P/8//z//T//P+N/y7/mP+o/5b/d/+O/43/VP9h/4L/kf+W/0z/rv////n/Wf9Q/4b/mP+J/3r/bf+G/4v/hv+d/8D/hP+K/1v/Q/+h/vnS8abxevFH8ADwAO4A7gDsAOwA6ADpANQAIADpAOkA6wDrAOwA7B7uS+537qTw0PH88//z//P/8f///7z/SP+t/7//s/+Q/3T/d/98/37/kf/D/53/V//r//////94/0//nP+z/6L/iv+G/4T/if+k/8P/1/94/6v/UP81/8///Nfwq/F+8UfwAO4A7gDuAOwA6wDoAOgA2ACWAOkA6QDrAOsA7gDuIu5O8HvwqPDU8f/x//P/8//z//z/1/9z/4v/4//k/9T/vf+t/7D/vf/T/8j/cP+c//z//////67/Wv+z/9P/xf+0/7P/vP/L/9j/6f+8/4f/wP9J/z//7P/23PCv8YLwR+4A7gDuAOwA6wDrAOgA5ADbAOgA6ADpAOsA6wDsAOwl7lLwf/Cr8djz//P/8//z//P/+f/f/43/uf+w/8v/1//X/8v/vf+7/7n/k/+w/73/////////0P+R/37/tP/U/8//wP/H/9T/0f/E/5n/vP+o/0X/bP/2//Hf8LPuhvBH7gDuAOwA6wDrAOkA6ADjANcA1wDoAOgA6QDrAOwA7CfsVe6C8K7w2/H/8f/z//T/9P/2/+7/lv/L/9n/x//F/7v/q/+o/7X/yv/Y/7P/0f/////////f/7n/qP+t/7n/xf+5/7T/u/+8/8X/1P+x/5D/V/+Q//P/8OPutu6J7EfsAOsA6wDrAOkA6ADnAOMA1ADZAOgA6QDpAOsA6wDrKuxX7ITusfDe8f/x//P/8//z//P/+f/E/6v/1P/p/+P/6P/p//D/8P/k/7T/tP/n//n//////9v/zf+h/8f/5P/o/+n/6P/p/+P/z/+5/6T/h/96/7v/+P/u5e647IvsR+sA6QDpAOkA6QDoAOQA3wDQANQA6ADoAOkA6QDrAOsr7Fnshu6z8ODx//H/8f/z//H/8f/5/9T/nf/F/8r/xP/L/9P/2f/Y/9H/tP/g/+n/+///////6//s/7//qf/Q/9j/2//X/9D/z//E/67/nf9+/37/4P/0/+zn7LrrjetH6QDuAPMA6ADoAOQA4wDcANsA2QDoAOgA6QDpAOsA6y3rWu6H7rTw4vD/8f/x//P/8//x//j/2/+W/7n/w//L/9v/5//u/+7/2f/X////6f/z//H/8//h/+f/7P+1/9f/3//c/9D/yP+7/7f/qP+T/3j/k//u/+7/6+npvOmO6EfuANgAyADuAOQA4wDfANcA+ADsAOgA6ADpAOkA6wDrLexb7Ijute7i8P/w//H/8f/x//H/9P/k/5X/pf+7/8v/2P/b/+H/6f/Z/8v/pv90/6j/s/+u/4r/af+k/67/0P/b/9n/1//N/8P/s/+k/4v/ev+f//D/6//p6ui86I/nR+sANwAKAMUA6wDgANsA2QDfANgA6ADoAOgA6ADpAOsu61vsiOy27OPu//D/8P/w//H/8P/z/+f/lf+f/7D/w//Q/9n/4//x//j/vf9C/xL/Sf9x/3H/UP8o/1D/qf/Z/9v/0//T/8v/xf+0/53/h/98/7T/7v/o/+jq5L3kj+NH8QBXABIA3ADkANkA0QDkAOEA1wDnAOcA5wDoAOgA6S3pW+uI7LXs4uz/7v/u//D/8P/w/+7/8f+r/5z/rv+3/8j/4f/z//v////Z/3//ev9t/1r/V/9h/2//eP/E/+n/6P/f/8//y/+7/63/mP+G/5D/1//p/+T/4+rjvOGP4EfnALAAdQDfANMAsQDLAOkA3wDrAOQA5ADnAOcA6ADoLela6YfrtOvi7P/u/+7/7v/w/+7/6//0/8D/lv+u/7X/z//n//P//////+T/w/+O/3//c/9Q/1b/Zv+K/8r/8f/s/+f/0//A/7P/pf+Q/4f/2P/o/+P/4//h6eC8347fR9cAswDNALsAsAC3ANMA6wDZAOMA5ADnAOgA5wDoAOgr6Vnphumz6+Ds/+z/7P/u/+7/7P/r//P/zf+R/6T/sf/N/9//6f/c/9D/w/+Y/3z/hP+G/4n/fP9m/2X/ov+7/73/z//U/7z/pv+V/4b/jv/U/+D/4//h/9/n27rZjdtH3AC7AKgAtQDDAIQAvQDzANMA4ADkAOcA5wDnAOgA5yroV+mE6bHr3uv/7P/s/+z/7P/s/+v/8P/U/47/mP+k/73/1P+5/37/lf+l/7n/1P/X/8f/0f/E/6j/sf+O/3r/aP93/7f/tP+a/4T/fv+Y/9j/3P/g/9z/2OXouPmL/0f/AP8A4QDRAMQAZgDPAPAA0ADnAOQA5ADkAOcA5wDnJ+hV6ILprunb6//r/+v/7P/s/+z/6//s/9//i/+N/5j/sf+z/2X/af+V/7X/sP90/3H/pv+a/1P/P/9o/5b/hv96/2b/jf+t/5P/hv93/6L/0//X/9n/2P/z4/+2/4n/R/8A/wD/AOgA7gDsANwA5wDgAOgA4wDkAOQA5ADkAOQl51Lof+ir6Njp/+n/6f/p/+v/6//p/+j/6f+V/4L/k/+f/4n/W/9g/1n/VP8i/xr/G/8e/x7/KP80/yH/Kv88/2b/e/9//53/h/98/3T/tf/N/9P/1P/z///f/7P/hv9H8QD/AP8A+QDgAPgA8wDXAOwA4ADhAOMA4wDkAOQA5CLkTud76Kjo1Oj/6f/o/+n/6f/p/+j/5P/u/7D/cP+E/4v/jv94/2b/TP9U/3r/nP+V/4b/iv+t/7P/of9z/2b/e/96/4P/iv98/2//fP+9/8X/zf/Z/////9z/r/+C80f5AP8A/wD8AOwA4AD/ALQAyAD5AOEA4QDhAOMA4wDkHuNL5HfnpOfQ5/zn/+j/6P/o/+j/5//k/+f/2/9w/23/d/+C/4T/lv+z/6T/rv/b/+v/2//f/9n/vf+V/43/pP+f/4L/eP91/3D/Yf+d/8T/vf/K/+D/////1/+r+H70R/8A/wD/APsA6wDfAP8AlQBmAMgA4ADhAOEA4QDjAOMa5Ebkc+Sf58vn9+f/5//o/+j/5//k/+P/4P/r/6j/YP9p/23/e/+Y/6X/mf96/2L/UP9D/z//Rv9M/1f/df+G/5H/ev9w/2n/Yv9h/0z/hP/N/8P/3////v/S/Kb0evxH/wD/AP8A+wDrAO4A/wBQACgAYADgAOEA4QDhAOEA4RXjQeNu5JrkxuTx5//n/+f/5P/n/+T/4//f/+f/6P9d/13/Yf9z/4T/i/+D/3P/Yv9P/0H/Mf87/0//W/9s/3j/cf9q/2b/Yf9S/2b/D/8D/5X/0f/N///4/834ofZ1/0f/AP8A/wD2AOkA+QD4ACAADwB8AOAK4QrhC+EM4QzhEOM842jklOTA5Ovk/+T/5P/k/+T/5P/g/+v/5/9M/w//V/9d/23/d/94/3v/ev90/3H/fP94/3X/b/9x/3X/bf9m/23/af9P/0//bf8b/wb/FP+R/9n/9vL/x/ib+W//Q/8A/wD/AOkA8QD/ANcACAAAAE8A3xfgGOAZ4BvhHOEd4TbjYuOO47nk5OT/5P/j/+T/4//f//T/x/81/wD/Df9l/1P/av+C/4T/hP+N/5X/nP+r/67/qP+c/5n/i/+C/3//gv9Z/0j/Yf9i/wr/DP8R/w//nP//6/bA+ZX7af89/wD/AP8A6AD/AP8ApgAAAAIAIQDcJNwm3yjgKuAs4C7gMOFc44fjsuPd4//j/+P/4f/g//T/nf8Y/wr/Df8G/3P/Yf9U/4L/n/+k/6v/vf/I/73/sP+0/7z/uf+p/5//lf9q/0L/U/9x/yj/AP8P/xL/D/8T/83k/7n0jv9i/zj/AP8A9AD0AP8A/wBsAAAADwAKANsx2zTcNt853zzfP+BB4VXhgOGq49Xj/+P/3//o//T/ev8I/xL/FP8K/wL/aP9+/0//Vv+T/6v/tf+9/8X/tP+r/7H/s/+5/6X/kf9w/0H/TP9t/zT/AP8C/w3/EP8T/wz/Hdzcsf+G9lv/R/8A/wDuAPwA/wD4AC4AAgANAAwA2z7bQdxF3EjcTN9P31PgVuB44aLgzN/24P/z/9j/V/8P/xj/Ff8Q/w3/AP9U/4f/eP87/0X/fP+W/5r/lv+Q/5P/mf+L/4v/df9Q/zH/TP9g/yr/AP8A/wX/D/8P/w//FP0M0yCp33//ZP9H/AD/AO4A/wD/AM8ACgAJAAwACQDZS9tP21PcV9xc3GDcZNto3HDfmunE8+3x/6H/Lf8X/yH/GP8a/xD/Ef8A/0H/gv+G/2//KP8d/0r/Yv9g/2j/Zv9i/0//PP8r/x//Pv9M/xL/AP8C/wD/Cv8N/w3/EP8S9BfKDKAnful5/0f7APkA8AD/AP8AfgAGAA8ABwAHANlY2V3bYtln2GzbceN27Hrwf+yRxLp+40b/Gv8f/yf/G/8Y/x//Ef8U/wD/J/96/3//gv9m/yL/EP8T/x//J/8i/yD/Ff8Y/yD/PP8t/wD/AP8D/wD/Av8N/w3/D/8Q/xLqFcEZmAqTL47RifyE/3/8ev92/3EybAVnDGIHXQhY2WXYathw4Hbre+mB0IemjXeSTJglsBfZG/8o/yf/H/8Z/xv/IP8R/xP/Av8S/3P/gv+C/3z/aP84/xv/F/8f/yT/K/8u/zr/Nf8Q/wD/AP8C/wL/AP8J/wz/Df8P/xD/E98XtxWvGakRowqeMpiDkt+N/4e3gQN7DXYPcAVqCWXXbuN063rPgI6HTY0okxuZGp8fpiSsKM4o9iX/If8e/xr/Hv8h/xD/Ef8M/wf/Wf+C/4b/h/96/2b/Rv84/zr/Pv8+/zv/IP8A/wD/AP8A/wL/AP8C/wr/DP8M/w3/EPwU1BXFFb8VuBuyE6wDphCfJ5mKk0mNAIcUgBR6BHQKbudut3RmeiuAGIcbjSWTKpktnyimJ6wkwyXqJP8h/x7/G/8g/yD/Ef8P/xH/B/87/3r/gv+E/37/eP9m/0X/PP86/y3/DP8A/wD/AP8A/wD/AP8A/wf/Cv8M/w3/D/8S8BfLF8UVvxe4GbIZrAemGZ8hmRmTIo0ahxeAEXoEdAluW24hdBp6J4AthyiNKJMomSefJaYlrCK3Jd4i/yH/G/8e/yH/If8R/wz/Hf8N/yX/aP9+/3//fP90/3D/YP9C/yH/Av8A/wD/AP8A/wD/AP8A/wT/DP8M/w3/EP8T/xXkG8sZxRW/F7gashusCqYUnySZKpMqjSqHKIAeeg10B24ebih0K3oogCeHJY0nkyeZIZ8ipiSsIrIk0ST3H/8f/yD/Iv8h/xL/Cv8f/xX/Hv9N/3//fP96/3X/dP9d/yT/AP8A/wD/AP8A/wD/AP8A/wT/Cf8M/w3/D/8Q/xP9F9cbyxrFFb8ZuBqyG6wKphefJZklkyeNJYcngCh6JXQfbituKHQleieAJYckjSSTIZklnyimJawksiTEIekh/yH/If8i/x//Ff8H/xr/G/8g/zj/df+G/4b/dP8//wj/AP8A/wD/AP8A/wD/AP8A/wP/B/8K/wz/DP8Q/xH/E+8V0RjLGMUZvxq4G7IdrAmmE58kmSeTJY0lhyWAJ3okdCRuJ24kdCR6JYAkhySNJJMgmQ2fFaYhrCiyKLgl2yL/Iv8h/yH/H/8Y/wb/FP8P/x//Nf9d/5b/YP8M/wD/AP8A/wD/AP8A/wD/AP8A/wD/Bf8I/wz/D/8Q/xL/Ev8S4RLRFMsXxRq/G7gdsh+sDKYMnyKZKJMljSWHJYAleiV0Im4ibiR0JHokgCSHIo0kkySZE58FpgCsA7IQuB/NJfAi/yD/IP8g/x3/Cf8K/wD/E/9J/1L/hP8J/wD/AP8A/wD/AP8E/wL/Av8A/wD/B/8J/wz/Df8Q/xL/FP8X9hTXFNEVyxfFGr8fuCCyIawRpgafHZknkyeNJYclgCV6JXQlbiJuInQkeiKAIocijSSTJZkonyemIKwTsge4Hr8n4SH/IP8g/yH/IP8M/wD/AP8A/zX/af9X/wD/AP8A/wD/AP8A/wP/Bv8F/wD/B/8N/wz/Df8P/xL/Gf8Z/x3nG9ca0RvLHsUgvyG4IbIhrBGmBp8XmSSTJ40khyWAJXoldCVuIm4idCJ6JIAkhyKNJJMkmSKfJKYkrCWyKrgovyLSIfMg/yD/IP8h/xD/AP8A/wD/B/9z/1r/Av8I/wD/AP8A/wD/AP8I/wL/Bv8R/w//D/8P/xD/Ff8e/yD4Hd4g1x7RIMshxSG/Irghsh+sE6YHnxWZIpMnjSWHJIAkeiR0JW4hbiF0InokgCSHJI0kkySZJJ8ipiSsJ7IkuCS/IsUh4iH/IP8f/yH/E/8A/wD/AP8A/zX/df8E/wT/AP8A/wT/Bv8D/wX/CP8T/xP/Ef8R/xH/E/8a/yD/J+cg3h7XH9EgyyHFIr8huCGyIqwYpgefGJklkyeNJ4clgCJ6JHQlbiBuIXQieiGAIYcijSKTIpkinySmJawnsiS4Ib8hxSHSIPAg/x//IP8V/wD/AP8A/wD/AP9g/w3/AP8A/wb/Cv8M/wz/Bf8R/xP/E/8S/xL/Ff8Z/x//IfUk5CLeA9cA0QDLAMUAvwC4ALIArACmB58amSSTJY0lhyWAJXoidCRuIG4gdCJ6IYAhhyGNIZMhmSSfJKYhrCGyILggvyDFIMsf3yD8H/8f/xf/Av8A/wD/AP8A/xr/Ef8A/wn/D/8M/w//DP8J/xT/E/8S/xL/Ff8b/x7/H/8g6iDkId4d1wzRE8sExQC/ALgCsg2sGaYQnxmZIpMljSWHJIAleiR0JG4fbiB0IXohgCGHIY0ikyeZIp8gpiCsILIguCC/IMUgyyDRIOoe/x7/G/8F/wD/AP8C/wD/AP8D/wL/B/8I/wz/D/8G/xL/FP8T/xL/E/8a/x//H/8f8B/qH+Qg3iXXJNEhyx7FG78fuCKyIqwfphGfG5kikySNJYckgCR6JHQkbh9uIXQgeiGAIYcgjR+TIZkgnyCmIKwgsiC4IL8gxSHLH9Ef1x7yH/8e/wr/AP8A/wb/BP8A/wD/Cf8M/wn/D/8J/wn/FP8U/xP/E/8Y/x7/H/8f9h/wIOof5CHeIdck0R/LIMUgvyC4HrIerBumEp8gmSKTJY0lhySAInoidCRuIG4hdB96IYAhhyGNGZMUmSGfIKYfrB+yILggvyDFH8sf0R/XHt4e9x//Cv8A/wT/B/8F/wT/AP8E/wj/Bv8N/wX/Ef8U/xL/Ev8Y/x3/H/8g/SD2HvAf6h/kH94g1yLRJMsgxSG/H7gdsh+sGKYVnyKZJJMkjSWHJIAieiJ0Im4hbiF0IHohgCCHII0fkxCZHZ8gpiCsILIguCC/H8UfyyDRH9cd3h3kIPkJ/wD/E/8M/wr/CP8H/wD/Bf8P/wT/DP8V/xX/Ff8X/x3/H/8f/yD9HvYe8B/qHuQe3h/XINEkyyXFIL8guB+yH6wVphufJ5kikyCNIYclgCR6IXQhbiFuH3QfeiGAIIcgjSGTGpkTnyCmIKwgsiC4H78exR/LH9Ee1x3eHeQd6hP5Ff8b/xP/Df8M/w3/GP8e/xH/AP8X/xr/Gv8Z/xv/Hv8f/yD/IP0f9h/wH+oe5B/eH9cg0SHLIsUgvx64ILIfrBWmIJ8hmR2THo0ehyGAInohdCJuIW4fdB56IIAfhyCNIJMgmRefGqYgrB+yH7gevx7FH8sf0R3XHd4d5B7qF/AX9h7/Gv8V/xP/GP8e/xr/Bv8K/yH/G/8a/xr/Hv8e/yD/IP8g/R/2H/Af6h/kHt4f1yDRIcskxSS/H7gdshqsF6Yinx6ZG5MdjR2HH4AieiF0Im4gbh90HnofgCCHII0gkyCZHp8Uph+sH7IfuB+/H8Ufyx/RHtcd3hvkHeoY8BL2H/0e/x7/H/8e/xf/B/8A/xr/Hv8b/x3/Hv8f/x//IP8f/x/9IPYg8B/qH+Qf3h/XH9EgyyLFKL8XuBSyGawbpiKfG5kbkx2NG4cegCF6InQhbiBuHnQeeh+AH4cfjR+TH5kgnxqmGKwgsh+4H78exR7LHtEe1x3eGuQb6hnwD/Yb/R//Hv8d/xX/CP8A/xD/Hv8b/xr/G/8e/x//H/8e/x//H/0f9h/wH+og5B/eINcf0R7LIMUUvwW4GbIXrCCmIZ8ZmRqTHY0ahxuAIHohdCFuH24bdB16HoAfhx+NH5MfmR+fH6YVrBuyH7gfvx/FHsse0R7XG94b5BrqG/AM9hj9G/8Z/xX/Cf8D/wz/Hf8b/xr/Gv8d/x//Hv8e/x7/H/8g/SD2HvAe6iDkIN4g1yDRIssSxQi/G7gbshisJKYenxeZGZMdjRqHG4AfeiF0IW4ebhp0GnobgB2HHo0fkx+ZHZ8eph2sF7IfuCC/IMUdyx3RHdcb3hrkGuod8A32E/0a/xL/DP8F/wf/FP8e/xn/Gv8a/x7/H/8f/x//H/8g/yD9IPYf8CDqIOQh3iDXItEQyw3FIb8guBWyHawiphifE5kYkx6NGocdgCB6IHQhbhtuGXQaehuAG4cejR6THpkbnx2mH6wZshm4Ib8fxR/LHtEd1xveGuQa6h3wDfYQ/Rj/Ef8M/wz/D/8a/xn/Gf8b/x3/Hv8e/x//H/8f/x//H/0f9h/wH+og5CHeItcK0QjLIsUhvxq4F7IkrB+mEJ8NmRmTHo0bhx2AHnohdCBuG24YdBl6GYAZhxqNHZMemR2fHaYfrCCyFLgbvx/FH8se0RvXGt4a5BnqHfAR9g/9F/8P/xD/Ev8V/x3/GP8Z/xv/Hf8f/x7/H/8f/x//IP8f/SD2H/Ag6iHkIN4G1wDRIcsgxR2/F7gesiKsE6YJnw2ZGpMdjRqHGoAbeiB0IG4='), lum = [], alp = [];
+    for (var i = 0; i < W * H; i++) { lum.push(raw.charCodeAt(2 * i) / 255); alp.push(raw.charCodeAt(2 * i + 1) / 255); }
+    var px = [], py = [], vx = [], vy = [], pr = [], cell = 5, dpr = 1, mx = -999, my = -999, run = false, vis = true;
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function size() {
+      var r = host.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); cell = r.width / W;
+      for (var i = 0; i < W * H; i++) { px[i] = 0; py[i] = 0; vx[i] = 0; vy[i] = 0; pr[i] = 0; }
+      draw();
+    }
+    function draw() {
+      var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      var col = getComputedStyle(document.documentElement).getPropertyValue('--fg').trim() || '#000';
+      cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, cv.width, cv.height); cx.fillStyle = col;
+      var R = 90, moving = false;
+      for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
+        var i = y * W + x, a = alp[i]; if (a < .03) continue;
+        var ox = (x + .5) * cell, oy = (y + .5) * cell;
+        var tone = dark ? lum[i] : 1 - lum[i];
+        var dx = ox + px[i] - mx, dy = oy + py[i] - my, d = Math.sqrt(dx * dx + dy * dy), push = 0, grow = 0;
+        if (d < R && d > .01) { var f = 1 - d / R; push = f * f * 26; grow = f; vx[i] += dx / d * push * .22; vy[i] += dy / d * push * .22; }
+        vx[i] += -px[i] * .07; vy[i] += -py[i] * .07; vx[i] *= .82; vy[i] *= .82; px[i] += vx[i]; py[i] += vy[i];
+        if (Math.abs(vx[i]) + Math.abs(vy[i]) > .02 || Math.abs(px[i]) + Math.abs(py[i]) > .05) moving = true;
+        var r = Math.min(cell * .62, (tone * tone * .35 + tone * .65) * cell * .5 * a * (1 + grow * .8));
+        if (r < .25) continue;
+        cx.beginPath(); cx.arc(ox + px[i], oy + py[i], r, 0, 6.2832); cx.fill();
+      }
+      return moving;
+    }
+    function loop() { var m = draw(); if ((m || mx > -900) && vis) requestAnimationFrame(loop); else run = false; }
+    function kick() { if (!run && !still) { run = true; requestAnimationFrame(loop); } }
+    function pos(e) { var r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; kick(); }
+    host.addEventListener('pointermove', pos); host.addEventListener('pointerdown', pos);
+    host.addEventListener('pointerleave', function () { mx = my = -999; kick(); });
+    host.addEventListener('pointerup', function (e) { if (e.pointerType === 'touch') { mx = my = -999; kick(); } });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) kick(); }).observe(host);
+    var ro = 0; window.addEventListener('resize', function () { clearTimeout(ro); ro = setTimeout(size, 120); });
+    new MutationObserver(function () { draw(); kick(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    size();
+  })();
+
+  /* ---------- typed heading ---------- */
+  var typed = $('#typed'), full = 'hi, akshovya here.';
+  if (!reduce) {
+    typed.textContent = '';
+    var ci = 0;
+    setTimeout(function tick() {
+      ci++; typed.textContent = full.slice(0, ci);
+      if (ci < full.length) setTimeout(tick, 85 + Math.random() * 60);
+    }, 350);
+  }
+
+  /* ---------- scroll reveal (everything stays visible if this never runs) ---------- */
+  if (!reduce && 'IntersectionObserver' in window) {
+    var targets = $$('.rv'), vh = window.innerHeight;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.remove('pre'); io.unobserve(en.target); } });
+    }, { threshold: 0.08 });
+    targets.forEach(function (el) {
+      if (el.getBoundingClientRect().top > vh) { el.classList.add('pre'); io.observe(el); }
+    });
+    setTimeout(function () { targets.forEach(function (el) { el.classList.remove('pre'); }); }, 6000);
+  }
+})();
+</script>
+
+</body>
+</html>
