@@ -275,10 +275,10 @@
       <p>I first-authored a study that predicts urban PM2.5 and PM10 across Seoul and presented it orally at AicE-Bs2026 in Sokcho. I also build the hardware side myself: firmware, sensors, and the embedded models that run on them. Before computing, I worked as a graphic designer in Kathmandu.</p>
     </div>
     <div class="tags rv">
-      <span>C/C++</span><span>Python</span><span>SQL</span><span>JavaScript</span><span>Git</span><span>Flask</span><span>Linux</span><span>PyTorch</span><span>Scikit-learn</span><span>OpenCV</span><span>Pandas</span><span>NumPy</span><span>ESP-DSP</span><span>CMSIS-NN</span><span>INT8 quantization</span><span>ESP32</span><span>Raspberry Pi</span><span>IMU</span>
+      <span>C/C++</span><span>Python</span><span>SQL</span><span>JavaScript</span><span>PyTorch</span><span>Scikit-learn</span><span>OpenCV</span><span>Pandas</span><span>NumPy</span><span>Git</span><span>Flask</span><span>Linux</span><span>ESP32</span><span>Raspberry Pi</span><span>ESP-DSP</span><span>CMSIS-NN</span><span>INT8 quantization</span><span>MQTT</span><span>IMU sensors</span>
     </div>
     <dl class="kv rv">
-      <dt>now</dt><dd>ESP32-S3 edge AI cluster (SPI vs ESP-NOW); extending the air-quality study into a full journal article</dd>
+      <dt>now</dt><dd>final-year thesis on a CNN across an ESP32-S3 microcontroller cluster; extending the air-quality study into a full journal article</dd>
       <dt>supervisor</dt><dd>Dr. Khadak Singh Bhandari</dd>
       <dt>based in</dt><dd>Gangwon-do, South Korea</dd>
       <dt>languages</dt><dd>English (IELTS Academic, Band 7), Korean (TOPIK Level 2), Nepali (native), Hindi (working)</dd>
@@ -296,19 +296,19 @@
         <div class="tp-h"><b>Undergraduate Researcher, Kyungdong University Global</b><span class="sub">JAN 2025 – PRESENT</span></div>
         <p class="sub" style="margin-top:6px">Department of Smart Computing · Supervisor: Dr. Khadak Singh Bhandari</p>
         <ul class="bul">
-          <li>First-authored a study predicting urban PM2.5/PM10 from 18,300 records across 50 government monitoring stations in Seoul (366 days, 2024), combined with wind speed and humidity from the Open-Meteo API. Led data collection, modeling and the manuscript.</li>
-          <li>Presented orally at AicE-Bs2026 in Sokcho (June 4–6, 2026); published in E-BPJ.</li>
-          <li>Designing and building a distributed ESP32-S3 microcontroller cluster for edge AI inference, comparing wired (SPI) and wireless (ESP-NOW) interconnect topologies for offline plant disease image classification.</li>
-          <li>Extending the accepted air-quality study into a full journal article that benchmarks four ML models on accuracy, spatial generalization and real edge-device deployment, to find the best model for minimal-sensor environments.</li>
-          <li>Developed a prototype edge IoT heart-rate and SpO₂ monitor (ESP32, MQTT, Raspberry Pi, Isolation Forest alerts) and co-authored a paper on its design.</li>
+          <li>First author of a study that predicts air pollution (PM2.5 and PM10) in Seoul, using 18,300 records from 50 government monitoring stations (2024 data) plus wind speed and humidity from the Open-Meteo API.</li>
+          <li>Collected the data, built the models and wrote the paper. Presented it at AicE-Bs2026 in Sokcho (June 4–6, 2026); published in E-BPJ.</li>
+          <li>Final-year thesis: running a CNN across a cluster of low-cost ESP32-S3 microcontrollers to classify plant disease images offline, without internet. Written up as a paper (preprint on ResearchGate).</li>
+          <li>Extending the air-quality study into a full journal article that compares four ML models on accuracy, performance at new locations, and running on a small edge device, to find the best model when only a few sensors are available.</li>
+          <li>Built a prototype heart-rate and SpO₂ monitor (ESP32, MQTT, Raspberry Pi, Isolation Forest alerts). First author of a paper on it, presented at the KICS Fall Conference 2026.</li>
+          <li>Co-authored two more papers at the KICS Fall Conference 2026: a very small neural network (337 parameters) that predicts machine failure in small factories, and a study of how network delay and packet loss affect mobile payment confirmation.</li>
         </ul>
       </div>
       <div id="tp-1" role="tabpanel" aria-labelledby="tab-1" hidden>
         <div class="tp-h"><b>Graphic Designer, White Cloud Nepal</b><span class="sub">MAY 2021 – MAY 2022</span></div>
         <p class="sub" style="margin-top:6px">Kathmandu, Nepal</p>
         <ul class="bul">
-          <li>Designed and delivered logos, marketing collateral and UI concepts in Adobe Photoshop and Illustrator.</li>
-          <li>Worked with cross-functional teams to ship client work on tight timelines.</li>
+          <li>Designed logos, marketing materials and UI concepts in Adobe Photoshop and Illustrator, working with different teams on tight deadlines.</li>
         </ul>
       </div>
     </div>
@@ -334,8 +334,8 @@
         <button class="btn sm" type="button" data-topic="ml" aria-pressed="false">Machine learning</button>
       </div>
       <div class="tool-foot">
-        <span class="count" id="count" aria-live="polite">3 of 3 shown</span>
-        <button class="btn sm" type="button" id="copy-all">Copy BibTeX (3)</button>
+        <span class="count" id="count" aria-live="polite">6 of 6 shown</span>
+        <button class="btn sm" type="button" id="copy-all">Copy BibTeX (6)</button>
       </div>
     </div>
     <div id="pubs"></div>
@@ -355,7 +355,8 @@
         <h3>School</h3>
         <div class="list">
           <p><b>Kyungdong University Global</b><br>B.S. in Smart Computing (Computer Engineering)<br>Gangwon-do, South Korea<br>Mar 2023 – Feb 2027 (expected)</p>
-          <p class="sub">Cumulative GPA 3.78 / 4.50 · class rank 23 of 451</p>
+          <p class="sub">Cumulative GPA 3.78 / 4.50 · class rank 22 of 447</p>
+          <p class="sub">Coursework: Artificial Intelligence &amp; Deep Learning, Computer Vision, Embedded Systems, Data Mining &amp; Analytics, Internet of Things, Robotics System Design, Data Structures &amp; Algorithms, Cloud Computing, Statistics</p>
         </div>
       </div>
       <div>
@@ -427,29 +428,47 @@
     { kind: 'proceedings', type: 'paper', topics: ['airq', 'ml'], year: 2026, bib: 'article', key: 'shrestha2026airquality',
       authors: 'Shrestha, Akshovya and others', title: 'A Lightweight Machine Learning Framework for Urban Air Quality Prediction',
       venue: 'Environment-Behaviour Proceedings Journal (E-BPJ), vol. 11, no. 37', doi: '10.21834/e-bpj.v11i37.7953',
-      au: '<b>A. Shrestha</b>, et al.', ve: 'Environment-Behaviour Proceedings Journal (E-BPJ), vol. 11, no. 37, 2026. Presented orally at AicE-Bs2026, Sokcho, South Korea, June 4–6, 2026.',
+      au: '<b>A. Shrestha</b>, et al.', ve: 'Environment-Behaviour Proceedings Journal (E-BPJ), vol. 11, no. 37, 2026. Oral presentation, AicE-Bs2026, Sokcho, South Korea. Published.',
       links: [['DOI', 'https://doi.org/10.21834/e-bpj.v11i37.7953']],
-      abs: 'Predicts urban PM2.5 and PM10 from 18,300 records across 50 government monitoring stations in Seoul (366 days, 2024), combined with wind speed and humidity from the Open-Meteo API.' },
+      abs: 'Predicts urban PM2.5 and PM10 from 18,300 records across 50 government monitoring stations in Seoul (2024 data), combined with wind speed and humidity from the Open-Meteo API.' },
     { kind: 'conference', type: 'conference', topics: ['iot', 'ml'], year: 2026, bib: 'misc', key: 'shrestha2026edgeiot',
-      authors: 'Shrestha, Akshovya and others', title: 'Design and Implementation of a Low-Cost Edge-First IoT System for Heart-Rate and SpO2 Monitoring with Isolation Forest Alerts',
-      venue: 'KICS Fall Conference 2026, Hongcheon, Korea', note: 'Accepted for oral presentation, November 2026',
-      au: '<b>A. Shrestha</b>, et al.', ve: 'KICS Fall Conference 2026, Hongcheon, Korea, November 2026. Accepted for oral presentation.',
-      links: [['ResearchGate', 'https://www.researchgate.net/publication/415933533']],
+      authors: 'Shrestha, Akshovya and others', title: 'Edge-First IoT Framework for Low-Cost Cardiorespiratory Monitoring and Anomaly Detection Using Isolation Forest', doi: '10.13140/RG.2.2.17178.61122',
+      venue: 'KICS Fall Conference 2026, Hongcheon, Korea, Nov. 20, 2026',
+      au: '<b>A. Shrestha</b>, et al.', ve: 'KICS Fall Conference 2026, Hongcheon, Korea, Nov. 20, 2026.',
+      links: [['DOI', 'https://doi.org/10.13140/RG.2.2.17178.61122'], ['ResearchGate', 'https://www.researchgate.net/publication/415933533']],
       abs: 'A low-cost edge-first system for heart-rate and SpO2 monitoring built from an ESP32, MQTT and a Raspberry Pi, with Isolation Forest alerts. The prototype is described in the cardiac monitoring project below.' },
     { kind: 'preprint', type: 'preprint', topics: ['airq', 'ml'], year: 2026, bib: 'misc', key: 'shrestha2026pm',
-      authors: 'Shrestha, Akshovya and others', title: 'Contemporaneous PM Cross-Estimation in Seoul: Minimal Features, Models & Deployment Trade-offs',
-      venue: 'AjE-Bs, under review', note: 'Under review',
-      au: '<b>A. Shrestha</b>, et al.', ve: 'AjE-Bs, under review, 2026. Preprint on ResearchGate.',
-      links: [['Preprint', 'https://www.researchgate.net/publication/415198908']],
-      abs: 'Benchmarks four ML models on accuracy, spatial generalization and real edge-device deployment, to identify the best model choice for minimal-sensor environments.' }
+      authors: 'Shrestha, Akshovya and others', title: 'Contemporaneous PM Cross-Estimation in Seoul: Minimal Features, Models & Deployment Trade-offs', doi: '10.13140/RG.2.2.25339.48165',
+      venue: 'ajE-Bs, under review', note: 'Under review',
+      au: '<b>A. Shrestha</b>, et al.', ve: 'ajE-Bs, 2026. Under review.',
+      links: [['DOI', 'https://doi.org/10.13140/RG.2.2.25339.48165'], ['Preprint', 'https://www.researchgate.net/publication/415198908']],
+      abs: 'Benchmarks four ML models on accuracy, spatial generalization and real edge-device deployment, to identify the best model choice for minimal-sensor environments.' },
+    { kind: 'preprint', type: 'preprint', topics: ['iot', 'ml'], year: 2026, bib: 'misc', key: 'shrestha2026esp32cluster',
+      authors: 'Shrestha, Akshovya and others', title: 'Distributed CNN Inference on a Low-Cost ESP32-S3 Cluster for Offline Plant Disease Classification', doi: '10.13140/RG.2.2.11566.34884',
+      venue: 'Preprint', note: 'Preprint',
+      au: '<b>A. Shrestha</b>, et al.', ve: 'Preprint, 2026.',
+      links: [['DOI', 'https://doi.org/10.13140/RG.2.2.11566.34884']],
+      abs: 'Runs a CNN across a cluster of low-cost ESP32-S3 microcontrollers to classify plant disease images offline, without internet. This is the final-year thesis work.' },
+    { kind: 'conference', type: 'conference', topics: ['iot', 'ml'], year: 2026, bib: 'misc', key: 'phu2026lightweight',
+      authors: 'Phu, N. T. and Rai, S. and Shrestha, A. and others', title: 'Lightweight Neural Network for Edge-Deployable Failure Prediction in Small- and Medium-Scale Manufacturing',
+      venue: 'KICS Fall Conference 2026, Hongcheon, Korea, Nov. 20, 2026',
+      au: 'N. T. Phu, S. Rai, <b>A. Shrestha</b>, et al.', ve: 'KICS Fall Conference 2026, Hongcheon, Korea, Nov. 20, 2026.',
+      links: [],
+      abs: 'A very small neural network (337 parameters) that predicts machine failure in small factories and can run on edge hardware.' },
+    { kind: 'conference', type: 'conference', topics: ['iot'], year: 2026, bib: 'misc', key: 'obeid2026network',
+      authors: 'Obeid, C. F. and Shrestha, A. and others', title: 'Network Impairment and Payment Confirmation Reliability in HTTP-Based Mobile Transactions',
+      venue: 'KICS Fall Conference 2026, Hongcheon, Korea, Nov. 20, 2026',
+      au: 'C. F. Obeid, <b>A. Shrestha</b>, et al.', ve: 'KICS Fall Conference 2026, Hongcheon, Korea, Nov. 20, 2026.',
+      links: [],
+      abs: 'A study of how network delay and packet loss affect mobile payment confirmation.' }
   ];
   var TOPIC = { airq: 'air-quality', iot: 'iot', ml: 'machine-learning' };
 
   var PROJS = [
-    { tag: 'IoT · edge AI', d: 'A $110 real-time cardiac monitor: ESP32 nodes with an AD8232 ECG sensor and a MAX30102 pulse oximeter, and a Raspberry Pi 4 edge broker that runs an Isolation Forest to flag anomalies. Live Flask dashboard with 500 ms ECG refresh, ThingSpeak logging, SMTP alerts and sub-200 ms end-to-end MQTT latency.', name: 'Edge-Cloud AI-Based IoT Cardiac Monitoring', s: 'C++ · ESP32 · MQTT · Raspberry Pi · scikit-learn · Flask', l: [['Code', 'https://github.com/akshovya99/Cardiac-monitoring-system-']] },
-    { tag: 'Computer vision · audio', d: 'A Flask-based passwordless login that combines face and voice verification. Uses FaceNet embeddings and SpeechBrain ECAPA-TDNN speaker identification, with dual-threshold cosine-similarity matching against enrolled templates.', name: 'Multi-Modal Biometric Authentication', s: 'Python · Flask · PyTorch · FaceNet · SpeechBrain', l: [['Code', 'https://github.com/akshovya99/multi-modal-biometric-authentication']] },
-    { tag: 'Robotics · control', d: 'A two-wheeled inverted-pendulum robot built through three structural iterations. A Kalman filter fuses MPU6050 accelerometer and gyroscope data, and a 5 ms interrupt-driven loop runs nested PID/PD control for balance, speed and steering, with encoder odometry and Bluetooth control.', name: 'Self-Balancing Robot System', vids: [['videos/gen-1.mp4', 'Gen 1'], ['videos/gen-2.mp4', 'Gen 2'], ['videos/gen-3.mp4', 'Gen 3']], s: 'Arduino C++ · MPU6050 · Kalman filter · PID', l: [['Code', 'https://github.com/akshovya99/Self-Balancing-Robot-3']] },
-    { tag: 'Reinforcement learning', d: 'An interactive browser simulation of a cart-mounted 3-link inverted pendulum with Lagrangian dynamics, RK4 integration and 50 Hz control. Double DQN written from scratch in vanilla JavaScript, with DQfD pretraining from LQR demonstrations. Pretrained policies balance a full 500-step episode in roughly 15–40% of test runs.', name: '3-DOF Inverted Pendulum on a Cart: RL Balance Control', s: 'JavaScript · Double DQN · DQfD · RK4', l: [['Live demo', 'https://akshovya99.github.io/triple-pendulum-lab/'], ['Code', 'https://github.com/akshovya99/triple-pendulum-lab']] }
+    { tag: 'IoT · edge AI', d: 'A real-time heart monitor built from ESP32 boards, an AD8232 ECG sensor, a MAX30102 pulse oximeter and a Raspberry Pi 4 edge broker. C++ firmware detects heartbeat peaks (QRS), calculates SpO2 and sends data over MQTT. An Isolation Forest (scikit-learn) on the Pi flags unusual readings alongside threshold alerts, with a live Flask dashboard (ECG refreshes every 500 ms), ThingSpeak logging and automatic email alerts.', name: 'Edge-Cloud AI-Based IoT Cardiac Monitoring', s: 'C++ · ESP32 · MQTT · Raspberry Pi · scikit-learn · Flask', l: [['Code', 'https://github.com/akshovya99/Cardiac-monitoring-system-']] },
+    { tag: 'Computer vision · audio', d: 'A Flask web app for passwordless login using face recognition and voice verification, with pretrained PyTorch models (FaceNet and SpeechBrain ECAPA-TDNN). Live face and voice samples are matched against enrolled templates by cosine similarity with two thresholds, with browser camera/microphone capture and protected dashboards.', name: 'Multi-Modal Biometric Authentication', s: 'Python · Flask · PyTorch · FaceNet · SpeechBrain', l: [['Code', 'https://github.com/akshovya99/multi-modal-biometric-authentication']] },
+    { tag: 'Robotics · control', d: 'A two-wheeled self-balancing robot designed over three versions, ending with high-torque industrial gear motors. A Kalman filter fuses MPU6050 accelerometer and gyroscope data to estimate tilt, and a 5 ms timer-based loop runs nested PID/PD control for balance, speed and steering, plus Hall-effect encoder odometry and Bluetooth control.', name: 'Self-Balancing Robot System', vids: [['videos/gen-1.mp4', 'Gen 1'], ['videos/gen-2.mp4', 'Gen 2'], ['videos/gen-3.mp4', 'Gen 3']], s: 'Arduino C++ · MPU6050 · Kalman filter · PID', l: [['Code', 'https://github.com/akshovya99/Self-Balancing-Robot-3']] },
+    { tag: 'Reinforcement learning', d: 'An interactive browser simulation of a cart carrying a 3-link inverted pendulum (4 degrees of freedom), using Lagrangian dynamics, RK4 integration and a 50 Hz controller. A Double DQN agent written from scratch in plain JavaScript (own backpropagation, Adam optimizer, replay buffer) with a live policy preview, plus DQfD pretraining from LQR demonstrations so the agent learns faster early on.', name: '3-DOF Inverted Pendulum on a Cart: RL Balance Control', s: 'JavaScript · Double DQN · DQfD · RK4', l: [['Live demo', 'https://akshovya99.github.io/triple-pendulum-lab/'], ['Code', 'https://github.com/akshovya99/triple-pendulum-lab']] }
   ];
 
   /* ---------- render ---------- */
