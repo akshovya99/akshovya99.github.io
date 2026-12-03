@@ -15,10 +15,10 @@
     --mid: #595959;
     --line: #c4c4c4;
     --font: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-    --t: 22px;
-    --b: 13px;
-    --s: 12px;
-    --l: 11px;
+    --t: 30px;
+    --b: 16px;
+    --s: 14px;
+    --l: 13px;
     color-scheme: light;
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -85,7 +85,7 @@
   /* hero */
   .hero { display: grid; justify-items: center; padding: 144px 0 24px; text-align: center; }
   .hero-text { display: grid; gap: 28px; justify-items: center; min-width: 0; max-width: 62ch; }
-  h1 { font-size: var(--t); font-weight: 600; line-height: 1.3; min-height: 1.3em; }
+  h1 { font-size: 44px; font-weight: 600; line-height: 1.3; min-height: 1.3em; }
   .cursor { display: inline-block; width: .55ch; height: 1.05em; margin-left: 2px; background: var(--fg); vertical-align: -0.16em; animation: blink 1s steps(1) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
   .lead { max-width: 60ch; }
@@ -135,7 +135,7 @@
   /* tabs */
   .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; }
   .tp-h { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 24px; }
-  .tp-h b { font-size: 14px; }
+  .tp-h b { font-size: 18px; }
   .sub { font-size: var(--s); }
   .bul { margin-top: 20px; display: grid; gap: 10px; max-width: 70ch; }
   .bul li { position: relative; padding-left: 20px; }
@@ -165,7 +165,7 @@
   .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
   .card { border: 1px solid var(--fg); padding: 28px; display: grid; gap: 14px; align-content: start; min-width: 0; }
   .card:hover { outline: 1px solid var(--fg); outline-offset: -5px; }
-  .card h3 { font-size: 14px; font-weight: 600; }
+  .card h3 { font-size: 19px; font-weight: 600; }
   .card .stack { font-size: var(--l); }
   .card .acts { justify-content: flex-start; gap: 8px; margin-top: 4px; }
   .stline { display: flex; justify-content: space-between; font-size: var(--l); text-transform: uppercase; letter-spacing: .08em; }
@@ -183,7 +183,7 @@
   .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 64px; }
   .two h3 { font-size: var(--s); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 16px; font-weight: 600; }
   .list { display: grid; gap: 10px; }
-  .big { font-size: var(--t); font-weight: 600; line-height: 1.35; max-width: 28ch; }
+  .big { font-size: 34px; font-weight: 600; line-height: 1.35; max-width: 28ch; }
   .contact { display: grid; gap: 28px; justify-items: start; }
   footer { margin-top: 128px; padding: 32px 0 40px; border-top: 1px solid var(--fg); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; font-size: var(--l); }
 
@@ -249,7 +249,7 @@
     <div class="portrait" id="portrait" role="img" aria-label="Halftone portrait of Akshovya Shrestha. Move the cursor over it and the dots scatter."><canvas></canvas></div>
     <div class="hero-text">
     <h1 aria-label="hi, akshovya here."><span id="typed">hi, akshovya here.</span><span class="cursor" aria-hidden="true"></span></h1>
-    <p class="lead">Undergraduate researcher in Smart Computing at Kyungdong University Global. I work on lightweight machine learning and IoT: air-quality prediction, edge AI on microcontrollers, and low-cost health monitoring.</p>
+    <p class="lead">Undergraduate researcher in Smart Computing. I work on lightweight machine learning and IoT.</p>
     <div class="acts">
       <a class="btn" href="https://github.com/akshovya99" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       <a class="btn" href="https://scholar.google.com/citations?user=-DZ9nbwAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a>
@@ -257,7 +257,7 @@
       <a class="btn" href="https://www.researchgate.net/profile/Akshovya-Shrestha" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a>
     </div>
     <div class="status">
-      <span class="st"><i class="dot"></i>building a distributed ESP32-S3 cluster for edge AI inference</span>
+      <span class="st"><i class="dot"></i>building an ESP32-S3 cluster for edge AI</span>
       <span class="st"><i class="dot"></i>first-authored paper published in E-BPJ, 2026</span>
       <span class="st"><i class="dot off"></i>B.S. expected February 2027</span>
     </div>
@@ -271,17 +271,14 @@
   <section class="sec" id="about">
     <h2 class="rv"><span class="sl">/</span>about me</h2>
     <div class="about rv">
-      <p>I'm a Smart Computing student at Kyungdong University Global in South Korea, graduating in February 2027, and I've worked as an undergraduate researcher since January 2025. My work sits where machine learning meets small, cheap hardware: air-quality prediction from minimal sensors, microcontroller clusters for edge inference, and low-cost IoT health monitoring.</p>
-      <p>I first-authored a study that predicts urban PM2.5 and PM10 across Seoul and presented it orally at AicE-Bs2026 in Sokcho. I also build the hardware side myself: firmware, sensors, and the embedded models that run on them. Before computing, I worked as a graphic designer in Kathmandu.</p>
+      <p>I'm a Smart Computing student at Kyungdong University Global (graduating February 2027) and an undergraduate researcher since January 2025. I make machine learning run on small, cheap hardware.</p>
     </div>
     <div class="tags rv">
       <span>C/C++</span><span>Python</span><span>SQL</span><span>JavaScript</span><span>PyTorch</span><span>Scikit-learn</span><span>OpenCV</span><span>Pandas</span><span>NumPy</span><span>Git</span><span>Flask</span><span>Linux</span><span>ESP32</span><span>Raspberry Pi</span><span>ESP-DSP</span><span>CMSIS-NN</span><span>INT8 quantization</span><span>MQTT</span><span>IMU sensors</span>
     </div>
     <dl class="kv rv">
-      <dt>now</dt><dd>final-year thesis on a CNN across an ESP32-S3 microcontroller cluster; extending the air-quality study into a full journal article</dd>
       <dt>supervisor</dt><dd>Dr. Khadak Singh Bhandari</dd>
       <dt>based in</dt><dd>Gangwon-do, South Korea</dd>
-      <dt>languages</dt><dd>English (IELTS Academic, Band 7), Korean (TOPIK Level 2), Nepali (native), Hindi (working)</dd>
     </dl>
   </section>
 
@@ -294,21 +291,19 @@
       </div>
       <div id="tp-0" role="tabpanel" aria-labelledby="tab-0">
         <div class="tp-h"><b>Undergraduate Researcher, Kyungdong University Global</b><span class="sub">JAN 2025 – PRESENT</span></div>
-        <p class="sub" style="margin-top:6px">Department of Smart Computing · Supervisor: Dr. Khadak Singh Bhandari</p>
+        <p class="sub" style="margin-top:6px">Department of Smart Computing</p>
         <ul class="bul">
-          <li>First author of a study that predicts air pollution (PM2.5 and PM10) in Seoul, using 18,300 records from 50 government monitoring stations (2024 data) plus wind speed and humidity from the Open-Meteo API.</li>
-          <li>Collected the data, built the models and wrote the paper. Presented it at AicE-Bs2026 in Sokcho (June 4–6, 2026); published in E-BPJ.</li>
-          <li>Final-year thesis: running a CNN across a cluster of low-cost ESP32-S3 microcontrollers to classify plant disease images offline, without internet. Written up as a paper (preprint on ResearchGate).</li>
-          <li>Extending the air-quality study into a full journal article that compares four ML models on accuracy, performance at new locations, and running on a small edge device, to find the best model when only a few sensors are available.</li>
-          <li>Built a prototype heart-rate and SpO₂ monitor (ESP32, MQTT, Raspberry Pi, Isolation Forest alerts). First author of a paper on it, presented at the KICS Fall Conference 2026.</li>
-          <li>Co-authored two more papers at the KICS Fall Conference 2026: a very small neural network (337 parameters) that predicts machine failure in small factories, and a study of how network delay and packet loss affect mobile payment confirmation.</li>
+          <li>First author of an air-quality prediction study for Seoul. Presented at AicE-Bs2026 and published in E-BPJ.</li>
+          <li>Final-year thesis: running a CNN across a cluster of ESP32-S3 microcontrollers, offline.</li>
+          <li>Built an ESP32 heart-rate and SpO₂ monitor. First author of a paper on it.</li>
+          <li>Co-authored two more KICS Fall 2026 papers.</li>
         </ul>
       </div>
       <div id="tp-1" role="tabpanel" aria-labelledby="tab-1" hidden>
         <div class="tp-h"><b>Graphic Designer, White Cloud Nepal</b><span class="sub">MAY 2021 – MAY 2022</span></div>
         <p class="sub" style="margin-top:6px">Kathmandu, Nepal</p>
         <ul class="bul">
-          <li>Designed logos, marketing materials and UI concepts in Adobe Photoshop and Illustrator, working with different teams on tight deadlines.</li>
+          <li>Designed logos, marketing materials and UI concepts in Photoshop and Illustrator.</li>
         </ul>
       </div>
     </div>
@@ -340,7 +335,6 @@
     </div>
     <div id="pubs"></div>
     <p class="empty" id="pubs-empty" hidden>No publications match. <button class="linkbtn" type="button" id="reset">Reset filters</button></p>
-    <p class="note">My name is in bold. Full author lists are on the linked pages.</p>
   </section>
 
   <section class="sec" id="projects">
@@ -354,9 +348,8 @@
       <div>
         <h3>School</h3>
         <div class="list">
-          <p><b>Kyungdong University Global</b><br>B.S. in Smart Computing (Computer Engineering)<br>Gangwon-do, South Korea<br>Mar 2023 – Feb 2027 (expected)</p>
-          <p class="sub">Cumulative GPA 3.78 / 4.50 · class rank 22 of 447</p>
-          <p class="sub">Coursework: Artificial Intelligence &amp; Deep Learning, Computer Vision, Embedded Systems, Data Mining &amp; Analytics, Internet of Things, Robotics System Design, Data Structures &amp; Algorithms, Cloud Computing, Statistics</p>
+          <p><b>Kyungdong University Global</b><br>B.S. in Smart Computing<br>Mar 2023 – Feb 2027 (expected)</p>
+          <p class="sub">GPA 3.78 / 4.50 · rank 22 of 447</p>
         </div>
       </div>
       <div>
@@ -382,10 +375,7 @@
         <a class="btn" href="https://www.linkedin.com/in/akshovya-shrestha-9b6b00236" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         <a class="btn" href="https://www.researchgate.net/profile/Akshovya-Shrestha" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a>
       </div>
-      <dl class="kv" style="margin-top:0">
-        <dt>email</dt><dd>akshovya03@gmail.com</dd>
-        <dt>location</dt><dd>Gangwon-do, South Korea (UTC+9)</dd>
-      </dl>
+      <p class="addr" style="margin-top:0">akshovya03@gmail.com</p>
     </div>
   </section>
 
@@ -428,7 +418,7 @@
     { kind: 'proceedings', type: 'paper', topics: ['airq', 'ml'], year: 2026, bib: 'article', key: 'shrestha2026airquality',
       authors: 'Shrestha, Akshovya and others', title: 'A Lightweight Machine Learning Framework for Urban Air Quality Prediction',
       venue: 'Environment-Behaviour Proceedings Journal (E-BPJ), vol. 11, no. 37', doi: '10.21834/e-bpj.v11i37.7953',
-      au: '<b>A. Shrestha</b>, et al.', ve: 'Environment-Behaviour Proceedings Journal (E-BPJ), vol. 11, no. 37, 2026. Oral presentation, AicE-Bs2026, Sokcho, South Korea. Published.',
+      au: '<b>A. Shrestha</b>, et al.', ve: 'Environment-Behaviour Proceedings Journal (E-BPJ), vol. 11, no. 37, 2026. Oral presentation, AicE-Bs2026.',
       links: [['DOI', 'https://doi.org/10.21834/e-bpj.v11i37.7953']],
       abs: 'Predicts urban PM2.5 and PM10 from 18,300 records across 50 government monitoring stations in Seoul (2024 data), combined with wind speed and humidity from the Open-Meteo API.' },
     { kind: 'conference', type: 'conference', topics: ['iot', 'ml'], year: 2026, bib: 'misc', key: 'shrestha2026edgeiot',
@@ -465,10 +455,11 @@
   var TOPIC = { airq: 'air-quality', iot: 'iot', ml: 'machine-learning' };
 
   var PROJS = [
-    { tag: 'IoT · edge AI', d: 'A real-time heart monitor built from ESP32 boards, an AD8232 ECG sensor, a MAX30102 pulse oximeter and a Raspberry Pi 4 edge broker. C++ firmware detects heartbeat peaks (QRS), calculates SpO2 and sends data over MQTT. An Isolation Forest (scikit-learn) on the Pi flags unusual readings alongside threshold alerts, with a live Flask dashboard (ECG refreshes every 500 ms), ThingSpeak logging and automatic email alerts.', name: 'Edge-Cloud AI-Based IoT Cardiac Monitoring', s: 'C++ · ESP32 · MQTT · Raspberry Pi · scikit-learn · Flask', l: [['Code', 'https://github.com/akshovya99/Cardiac-monitoring-system-']] },
-    { tag: 'Computer vision · audio', d: 'A Flask web app for passwordless login using face recognition and voice verification, with pretrained PyTorch models (FaceNet and SpeechBrain ECAPA-TDNN). Live face and voice samples are matched against enrolled templates by cosine similarity with two thresholds, with browser camera/microphone capture and protected dashboards.', name: 'Multi-Modal Biometric Authentication', s: 'Python · Flask · PyTorch · FaceNet · SpeechBrain', l: [['Code', 'https://github.com/akshovya99/multi-modal-biometric-authentication']] },
-    { tag: 'Robotics · control', d: 'A two-wheeled self-balancing robot designed over three versions, ending with high-torque industrial gear motors. A Kalman filter fuses MPU6050 accelerometer and gyroscope data to estimate tilt, and a 5 ms timer-based loop runs nested PID/PD control for balance, speed and steering, plus Hall-effect encoder odometry and Bluetooth control.', name: 'Self-Balancing Robot System', vids: [['videos/gen-1.mp4', 'Gen 1'], ['videos/gen-2.mp4', 'Gen 2'], ['videos/gen-3.mp4', 'Gen 3']], s: 'Arduino C++ · MPU6050 · Kalman filter · PID', l: [['Code', 'https://github.com/akshovya99/Self-Balancing-Robot-3']] },
-    { tag: 'Reinforcement learning', d: 'An interactive browser simulation of a cart carrying a 3-link inverted pendulum (4 degrees of freedom), using Lagrangian dynamics, RK4 integration and a 50 Hz controller. A Double DQN agent written from scratch in plain JavaScript (own backpropagation, Adam optimizer, replay buffer) with a live policy preview, plus DQfD pretraining from LQR demonstrations so the agent learns faster early on.', name: '3-DOF Inverted Pendulum on a Cart: RL Balance Control', s: 'JavaScript · Double DQN · DQfD · RK4', l: [['Live demo', 'https://akshovya99.github.io/triple-pendulum-lab/'], ['Code', 'https://github.com/akshovya99/triple-pendulum-lab']] }
+    { tag: 'IoT · edge AI', d: 'A real-time heart monitor: ESP32 sensors, a Raspberry Pi edge broker, Isolation Forest anomaly alerts and a live dashboard.', name: 'Edge-Cloud AI-Based IoT Cardiac Monitoring', s: 'C++ · ESP32 · MQTT · Raspberry Pi · scikit-learn · Flask', l: [['Code', 'https://github.com/akshovya99/Cardiac-monitoring-system-']] },
+    { tag: 'Computer vision · audio', d: 'A passwordless login that combines face and voice verification.', name: 'Multi-Modal Biometric Authentication', s: 'Python · Flask · PyTorch · FaceNet · SpeechBrain', l: [['Code', 'https://github.com/akshovya99/multi-modal-biometric-authentication']] },
+    { tag: 'Robotics · control', d: 'A two-wheeled self-balancing robot, built over three versions with a Kalman filter and PID control.', name: 'Self-Balancing Robot System', vids: [['videos/gen-1.mp4', 'Gen 1'], ['videos/gen-2.mp4', 'Gen 2'], ['videos/gen-3.mp4', 'Gen 3']], s: 'Arduino C++ · MPU6050 · Kalman filter · PID', l: [['Code', 'https://github.com/akshovya99/Self-Balancing-Robot-3']] },
+    { tag: 'Reinforcement learning', d: 'A browser simulation of a 3-link pendulum on a cart, balanced by a reinforcement learning agent written from scratch.', name: '3-DOF Inverted Pendulum on a Cart: RL Balance Control', s: 'JavaScript · Double DQN · DQfD · RK4', l: [['Live demo', 'https://akshovya99.github.io/triple-pendulum-lab/'], ['Code', 'https://github.com/akshovya99/triple-pendulum-lab']] },
+    { tag: 'Machine learning · maintenance', d: 'A group project: an early-warning model that predicts engine failure 30 cycles ahead on NASA C-MAPSS, explains each alert with SHAP and fixes drift across operating conditions.', name: 'Explainable, Drift-Aware Predictive Maintenance', s: 'Python · XGBoost · SHAP · scikit-learn', l: [['Code', 'https://github.com/akshovya99/predictive-maintenance-cmapss']] }
   ];
 
   /* ---------- render ---------- */
@@ -481,9 +472,7 @@
       '<h3 class="t">' + esc(p.title) + '</h3><p class="au">' + p.au + '</p><p class="ve">' + p.ve + '</p>' +
       '<p class="hash">' + p.topics.map(function (t) { return '<span>#' + TOPIC[t] + '</span>'; }).join('') + '</p>' +
       '<div class="acts">' + linksHTML(p.links) +
-      '<button class="btn sm" type="button" data-act="abs" aria-expanded="false">Summary</button>' +
       '<button class="btn sm" type="button" data-act="bib" aria-expanded="false">BibTeX</button></div>' +
-      '<p class="abs" hidden>' + esc(p.abs) + '</p>' +
       '<div class="bibbox" hidden><pre class="bib"></pre><button class="btn sm" type="button" data-act="copybib">Copy BibTeX</button></div></div></article>';
   }).join('');
   $('#projs').innerHTML = PROJS.map(function (p) {
