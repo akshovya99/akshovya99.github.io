@@ -844,7 +844,7 @@ footer {
       <span>C/C++</span><span>Python</span><span>SQL</span><span>JavaScript</span><span>PyTorch</span><span>Scikit-learn</span><span>OpenCV</span><span>Pandas</span><span>NumPy</span><span>Git</span><span>Flask</span><span>Linux</span><span>ESP32</span><span>Raspberry Pi</span><span>ESP-DSP</span><span>CMSIS-NN</span><span>INT8 quantization</span><span>MQTT</span><span>IMU sensors</span>
     </div>
     <dl class="kv rv">
-      <dt>interests</dt><dd>embedded systems, robotics, electronics, AI/ML, edge AI, TinyML</dd>
+      <dt>interests</dt><dd>embedded systems, robotics, electronics, AI/ML, reinforcement learning, edge AI, TinyML</dd>
       <dt>based in</dt><dd>Gangwon-do, South Korea</dd>
     </dl>
   </section>
@@ -1026,6 +1026,7 @@ footer {
   var TOPIC = { airq: 'air-quality', iot: 'iot', ml: 'machine-learning' };
 
   var PROJS = [
+    { tag: 'Embedded · edge AI · thesis', d: 'My final-year thesis: a CNN split across four low-cost ESP32-S3 boards to classify plant diseases offline. 2.49× faster than one board, with bit-exact output.', name: 'ESP32-S3 Cluster for Offline Plant Disease Classification', page: 'projects/esp32-cluster.html', s: 'C · ESP-IDF · SPI · ESP-NOW · INT8 CNN', l: [['Code', 'https://github.com/akshovya99/esp32s3-cluster-cnn-inference'], ['Preprint', 'https://doi.org/10.13140/RG.2.2.11566.34884']] },
     { tag: 'IoT · edge AI', d: 'A real-time heart monitor: ESP32 sensors, a Raspberry Pi edge broker, Isolation Forest anomaly alerts and a live dashboard.', name: 'Edge-Cloud AI-Based IoT Cardiac Monitoring', page: 'projects/cardiac-monitor.html', s: 'C++ · ESP32 · MQTT · Raspberry Pi · scikit-learn · Flask', l: [['Code', 'https://github.com/akshovya99/Cardiac-monitoring-system-']] },
     { tag: 'Computer vision · audio', d: 'A passwordless login that combines face and voice verification.', name: 'Multi-Modal Biometric Authentication', page: 'projects/biometric-auth.html', s: 'Python · Flask · PyTorch · FaceNet · SpeechBrain', l: [['Code', 'https://github.com/akshovya99/multi-modal-biometric-authentication']] },
     { tag: 'Robotics · control', d: 'A two-wheeled self-balancing robot, built over three versions with a Kalman filter and cascaded PID/PD control.', name: 'Self-Balancing Robot System', page: 'projects/self-balancing-robot.html', vids: [['videos/gen-1.mp4', 'Gen 1'], ['videos/gen-2.mp4', 'Gen 2'], ['videos/gen-3.mp4', 'Gen 3']], s: 'Arduino C++ · MPU6050 · Kalman filter · PID', l: [['Code', 'https://github.com/akshovya99/Self-Balancing-Robot-3']] },
