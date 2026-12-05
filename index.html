@@ -769,6 +769,26 @@ footer {
     .sec { padding-top: 72px; }
     .hero { padding: 72px 0 56px; }
   }
+
+  .card { position: relative; }
+  .plink { text-decoration: none; }
+  .plink::after { content: ""; position: absolute; inset: 0; }
+  .card .acts, .card .vidwrap { position: relative; z-index: 1; }
+  /* education: clickable school + photos */
+  .schoolbtn { color: inherit; text-decoration: none; box-sizing: border-box; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; width: 100%; padding: 14px 16px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-size: 13px; line-height: 1.6; }
+  .schoolbtn:hover { border-color: var(--fg); }
+  .schoolbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .schoolcue { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); white-space: nowrap; font-size: 12px; }
+  .chev { width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .2s; }
+  .schoolbtn[aria-expanded="true"] .chev { transform: rotate(-135deg); }
+  .campus { margin-top: 40px; }
+  .campus[hidden] { display: none; }
+  .cgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .cgrid figure { margin: 0; min-width: 0; }
+  .cgrid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--line); background: var(--surface); }
+  .cgrid figcaption { margin-top: 8px; font-size: 12px; color: var(--mid); line-height: 1.5; }
+  @media (max-width: 760px) { .cgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .schoolcue { flex-direction: column; align-items: flex-end; gap: 4px; } }
+  @media (max-width: 420px) { .cgrid { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
@@ -795,7 +815,7 @@ footer {
   <section class="hero" aria-label="Introduction">
     <div class="hero-text">
     <h1 aria-label="hi, akshovya here."><span id="typed">hi, akshovya here.</span><span class="cursor" aria-hidden="true"></span></h1>
-    <p class="lead">Undergraduate researcher in Smart Computing. I work on lightweight machine learning and IoT.</p>
+    <p class="lead">Undergraduate researcher in computer science. I work on embedded systems, robotics and edge AI.</p>
     <div class="acts">
       <a class="btn" href="https://github.com/akshovya99" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       <a class="btn" href="https://scholar.google.com/citations?user=-DZ9nbwAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a>
@@ -803,7 +823,7 @@ footer {
       <a class="btn" href="https://www.researchgate.net/profile/Akshovya-Shrestha" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a>
     </div>
     <div class="status">
-      <span class="st"><i class="dot"></i>building an ESP32-S3 cluster for edge AI</span>
+      <span class="st"><i class="dot"></i>built an ESP32-S3 cluster for offline edge AI</span>
       <span class="st"><i class="dot"></i>first-authored paper published in E-BPJ, 2026</span>
       <span class="st"><i class="dot off"></i>B.S. expected February 2027</span>
     </div>
@@ -817,13 +837,13 @@ footer {
   <section class="sec" id="about">
     <h2 class="rv"><span class="sl">/</span>about me</h2>
     <div class="about rv">
-      <p>I'm a Smart Computing student at Kyungdong University Global (graduating February 2027) and an undergraduate researcher since January 2025. I make machine learning run on small, cheap hardware.</p>
+      <p>I'm a computer science student at Kyungdong University Global (graduating February 2027) and an undergraduate researcher since January 2025. I like making machine learning run on small, cheap hardware, and I enjoy building the electronics and robots around it.</p>
     </div>
     <div class="tags rv">
       <span>C/C++</span><span>Python</span><span>SQL</span><span>JavaScript</span><span>PyTorch</span><span>Scikit-learn</span><span>OpenCV</span><span>Pandas</span><span>NumPy</span><span>Git</span><span>Flask</span><span>Linux</span><span>ESP32</span><span>Raspberry Pi</span><span>ESP-DSP</span><span>CMSIS-NN</span><span>INT8 quantization</span><span>MQTT</span><span>IMU sensors</span>
     </div>
     <dl class="kv rv">
-      <dt>supervisor</dt><dd>Dr. Khadak Singh Bhandari</dd>
+      <dt>interests</dt><dd>embedded systems, robotics, electronics, AI/ML, edge AI, TinyML</dd>
       <dt>based in</dt><dd>Gangwon-do, South Korea</dd>
     </dl>
   </section>
@@ -837,10 +857,10 @@ footer {
       </div>
       <div id="tp-0" role="tabpanel" aria-labelledby="tab-0">
         <div class="tp-h"><b>Undergraduate Researcher, Kyungdong University Global</b><span class="sub">JAN 2025 – PRESENT</span></div>
-        <p class="sub" style="margin-top:6px">Department of Smart Computing</p>
+        <p class="sub" style="margin-top:6px">Department of Computer Science</p>
         <ul class="bul">
           <li>First author of an air-quality prediction study for Seoul. Presented at AicE-Bs2026 and published in E-BPJ.</li>
-          <li>Final-year thesis: running a CNN across a cluster of ESP32-S3 microcontrollers, offline.</li>
+          <li>Final-year thesis: built a cluster of ESP32-S3 microcontrollers that runs a CNN offline.</li>
           <li>Built an ESP32 heart-rate and SpO₂ monitor. First author of a paper on it.</li>
           <li>Co-authored two more KICS Fall 2026 papers.</li>
         </ul>
@@ -894,7 +914,10 @@ footer {
       <div>
         <h3>School</h3>
         <div class="list">
-          <p><b>Kyungdong University Global</b><br>B.S. in Smart Computing<br>Mar 2023 – Feb 2027 (expected)</p>
+          <a class="schoolbtn" href="projects/kdu-global.html">
+            <span><b>Kyungdong University Global</b><br>B.S. in Computer Science<br>Mar 2023 – Feb 2027 (expected)</span>
+            <span class="schoolcue">Photos &amp; details <span aria-hidden="true">→</span></span>
+          </a>
           <p class="sub">GPA 3.78 / 4.50 · rank 22 of 447</p>
         </div>
       </div>
@@ -968,20 +991,20 @@ footer {
       links: [['DOI', 'https://doi.org/10.21834/e-bpj.v11i37.7953']],
       abs: 'Predicts urban PM2.5 and PM10 from 18,300 records across 50 government monitoring stations in Seoul (2024 data), combined with wind speed and humidity from the Open-Meteo API.' },
     { kind: 'conference', type: 'conference', topics: ['iot', 'ml'], year: 2026, bib: 'misc', key: 'shrestha2026edgeiot',
-      authors: 'Shrestha, Akshovya and others', title: 'Edge-First IoT Framework for Low-Cost Cardiorespiratory Monitoring and Anomaly Detection Using Isolation Forest', doi: '10.13140/RG.2.2.17178.61122',
-      venue: 'KICS Fall Conference 2026, Hongcheon, Korea, Nov. 20, 2026',
+      authors: 'Shrestha, Akshovya and others', title: 'Edge-First IoT Framework for Low-Cost Cardiorespiratory Monitoring and Anomaly Detection Using Isolation Forest',
+      venue: 'KICS Fall Conference 2026, Hongcheon, Korea, Nov. 20, 2026', doi: '10.13140/RG.2.2.17178.61122',
       au: '<b>A. Shrestha</b>, et al.', ve: 'KICS Fall Conference 2026, Hongcheon, Korea, Nov. 20, 2026.',
       links: [['DOI', 'https://doi.org/10.13140/RG.2.2.17178.61122'], ['ResearchGate', 'https://www.researchgate.net/publication/415933533']],
       abs: 'A low-cost edge-first system for heart-rate and SpO2 monitoring built from an ESP32, MQTT and a Raspberry Pi, with Isolation Forest alerts. The prototype is described in the cardiac monitoring project below.' },
     { kind: 'preprint', type: 'preprint', topics: ['airq', 'ml'], year: 2026, bib: 'misc', key: 'shrestha2026pm',
-      authors: 'Shrestha, Akshovya and others', title: 'Contemporaneous PM Cross-Estimation in Seoul: Minimal Features, Models & Deployment Trade-offs', doi: '10.13140/RG.2.2.25339.48165',
-      venue: 'ajE-Bs, under review', note: 'Under review',
+      authors: 'Shrestha, Akshovya and others', title: 'Contemporaneous PM Cross-Estimation in Seoul: Minimal Features, Models & Deployment Trade-offs',
+      venue: 'ajE-Bs, under review', doi: '10.13140/RG.2.2.25339.48165', note: 'Under review',
       au: '<b>A. Shrestha</b>, et al.', ve: 'ajE-Bs, 2026. Under review.',
       links: [['DOI', 'https://doi.org/10.13140/RG.2.2.25339.48165'], ['Preprint', 'https://www.researchgate.net/publication/415198908']],
       abs: 'Benchmarks four ML models on accuracy, spatial generalization and real edge-device deployment, to identify the best model choice for minimal-sensor environments.' },
     { kind: 'preprint', type: 'preprint', topics: ['iot', 'ml'], year: 2026, bib: 'misc', key: 'shrestha2026esp32cluster',
-      authors: 'Shrestha, Akshovya and others', title: 'Distributed CNN Inference on a Low-Cost ESP32-S3 Cluster for Offline Plant Disease Classification', doi: '10.13140/RG.2.2.11566.34884',
-      venue: 'Preprint', note: 'Preprint',
+      authors: 'Shrestha, Akshovya and others', title: 'Distributed CNN Inference on a Low-Cost ESP32-S3 Cluster for Offline Plant Disease Classification',
+      venue: 'Preprint', doi: '10.13140/RG.2.2.11566.34884', note: 'Preprint',
       au: '<b>A. Shrestha</b>, et al.', ve: 'Preprint, 2026.',
       links: [['DOI', 'https://doi.org/10.13140/RG.2.2.11566.34884']],
       abs: 'Runs a CNN across a cluster of low-cost ESP32-S3 microcontrollers to classify plant disease images offline, without internet. This is the final-year thesis work.' },
@@ -989,23 +1012,23 @@ footer {
       authors: 'Phu, N. T. and Rai, S. and Shrestha, A. and others', title: 'Lightweight Neural Network for Edge-Deployable Failure Prediction in Small- and Medium-Scale Manufacturing',
       venue: 'KICS Fall Conference 2026, Hongcheon, Korea, Nov. 20, 2026',
       au: 'N. T. Phu, S. Rai, <b>A. Shrestha</b>, et al.', ve: 'KICS Fall Conference 2026, Hongcheon, Korea, Nov. 20, 2026.',
-      links: [],
+      links: [['ResearchGate', 'https://www.researchgate.net/profile/Akshovya-Shrestha']],
       abs: 'A very small neural network (337 parameters) that predicts machine failure in small factories and can run on edge hardware.' },
     { kind: 'conference', type: 'conference', topics: ['iot'], year: 2026, bib: 'misc', key: 'obeid2026network',
       authors: 'Obeid, C. F. and Shrestha, A. and others', title: 'Network Impairment and Payment Confirmation Reliability in HTTP-Based Mobile Transactions',
       venue: 'KICS Fall Conference 2026, Hongcheon, Korea, Nov. 20, 2026',
       au: 'C. F. Obeid, <b>A. Shrestha</b>, et al.', ve: 'KICS Fall Conference 2026, Hongcheon, Korea, Nov. 20, 2026.',
-      links: [],
+      links: [['ResearchGate', 'https://www.researchgate.net/profile/Akshovya-Shrestha']],
       abs: 'A study of how network delay and packet loss affect mobile payment confirmation.' }
   ];
   var TOPIC = { airq: 'air-quality', iot: 'iot', ml: 'machine-learning' };
 
   var PROJS = [
-    { tag: 'IoT · edge AI', d: 'A real-time heart monitor: ESP32 sensors, a Raspberry Pi edge broker, Isolation Forest anomaly alerts and a live dashboard.', name: 'Edge-Cloud AI-Based IoT Cardiac Monitoring', s: 'C++ · ESP32 · MQTT · Raspberry Pi · scikit-learn · Flask', l: [['Code', 'https://github.com/akshovya99/Cardiac-monitoring-system-']] },
-    { tag: 'Computer vision · audio', d: 'A passwordless login that combines face and voice verification.', name: 'Multi-Modal Biometric Authentication', s: 'Python · Flask · PyTorch · FaceNet · SpeechBrain', l: [['Code', 'https://github.com/akshovya99/multi-modal-biometric-authentication']] },
-    { tag: 'Robotics · control', d: 'A two-wheeled self-balancing robot, built over three versions with a Kalman filter and PID control.', name: 'Self-Balancing Robot System', vids: [['videos/gen-1.mp4', 'Gen 1'], ['videos/gen-2.mp4', 'Gen 2'], ['videos/gen-3.mp4', 'Gen 3']], s: 'Arduino C++ · MPU6050 · Kalman filter · PID', l: [['Code', 'https://github.com/akshovya99/Self-Balancing-Robot-3']] },
-    { tag: 'Reinforcement learning', d: 'A browser simulation of a 3-link pendulum on a cart, balanced by a reinforcement learning agent written from scratch.', name: '3-DOF Inverted Pendulum on a Cart: RL Balance Control', s: 'JavaScript · Double DQN · DQfD · RK4', l: [['Live demo', 'https://akshovya99.github.io/triple-pendulum-lab/'], ['Code', 'https://github.com/akshovya99/triple-pendulum-lab']] },
-    { tag: 'Machine learning · maintenance', d: 'A group project: an early-warning model that predicts engine failure 30 cycles ahead on NASA C-MAPSS, explains each alert with SHAP and fixes drift across operating conditions.', name: 'Explainable, Drift-Aware Predictive Maintenance', s: 'Python · XGBoost · SHAP · scikit-learn', l: [['Code', 'https://github.com/akshovya99/predictive-maintenance-cmapss']] }
+    { tag: 'IoT · edge AI', d: 'A real-time heart monitor: ESP32 sensors, a Raspberry Pi edge broker, Isolation Forest anomaly alerts and a live dashboard.', name: 'Edge-Cloud AI-Based IoT Cardiac Monitoring', page: 'projects/cardiac-monitor.html', s: 'C++ · ESP32 · MQTT · Raspberry Pi · scikit-learn · Flask', l: [['Code', 'https://github.com/akshovya99/Cardiac-monitoring-system-']] },
+    { tag: 'Computer vision · audio', d: 'A passwordless login that combines face and voice verification.', name: 'Multi-Modal Biometric Authentication', page: 'projects/biometric-auth.html', s: 'Python · Flask · PyTorch · FaceNet · SpeechBrain', l: [['Code', 'https://github.com/akshovya99/multi-modal-biometric-authentication']] },
+    { tag: 'Robotics · control', d: 'A two-wheeled self-balancing robot, built over three versions with a Kalman filter and cascaded PID/PD control.', name: 'Self-Balancing Robot System', page: 'projects/self-balancing-robot.html', vids: [['videos/gen-1.mp4', 'Gen 1'], ['videos/gen-2.mp4', 'Gen 2'], ['videos/gen-3.mp4', 'Gen 3']], s: 'Arduino C++ · MPU6050 · Kalman filter · PID', l: [['Code', 'https://github.com/akshovya99/Self-Balancing-Robot-3']] },
+    { tag: 'Reinforcement learning', d: 'A browser simulation of a 3-link pendulum on a cart, balanced by a reinforcement learning agent written from scratch.', name: '3-DOF Inverted Pendulum on a Cart: RL Balance Control', page: 'projects/pendulum.html', s: 'JavaScript · Double DQN · DQfD · RK4', l: [['Live demo', 'https://akshovya99.github.io/triple-pendulum-lab/'], ['Code', 'https://github.com/akshovya99/triple-pendulum-lab']] },
+    { tag: 'Machine learning · maintenance', d: 'A group project: an early-warning model that predicts engine failure 30 cycles ahead on NASA C-MAPSS, explains each alert with SHAP and fixes drift across operating conditions.', name: 'Explainable, Drift-Aware Predictive Maintenance', page: 'projects/predictive-maintenance.html', s: 'Python · XGBoost · SHAP · scikit-learn', l: [['Code', 'https://github.com/akshovya99/predictive-maintenance-cmapss']] }
   ];
 
   /* ---------- render ---------- */
@@ -1023,14 +1046,14 @@ footer {
   }).join('');
   $('#projs').innerHTML = PROJS.map(function (p) {
     return '<article class="card rv"><div class="stline"><span>' + esc(p.tag) + '</span></div>' +
-      '<h3>' + esc(p.name) + '</h3><p>' + esc(p.d) + '</p>' + (p.vids ? '<div class="vidwrap"><button class="btn sm" type="button" data-act="vids" aria-expanded="false">Show videos</button><div class="mini" hidden>' + p.vids.map(function (v) { return '<figure><video src="' + v[0] + '" muted loop playsinline preload="none" tabindex="0" aria-label="Robot ' + v[1] + ', silent looping clip"></video><figcaption>' + v[1] + '</figcaption></figure>'; }).join('') + '</div></div>' : '') + '<p class="stack">' + esc(p.s) + '</p><div class="acts">' + linksHTML(p.l) + '</div></article>';
+      '<h3>' + (p.page ? '<a class="plink" href="' + p.page + '">' + esc(p.name) + '</a>' : esc(p.name)) + '</h3><p>' + esc(p.d) + '</p>' + (p.vids ? '<div class="vidwrap"><button class="btn sm" type="button" data-act="vids" aria-expanded="false">Show videos</button><div class="mini" hidden>' + p.vids.map(function (v) { return '<figure><video src="' + v[0] + '" muted loop playsinline preload="none" tabindex="0" aria-label="Robot ' + v[1] + ', silent looping clip"></video><figcaption>' + v[1] + '</figcaption></figure>'; }).join('') + '</div></div>' : '') + '<p class="stack">' + esc(p.s) + '</p><div class="acts">' + (p.page ? '<a class="btn sm pri" href="' + p.page + '">Details →</a>' : '') + linksHTML(p.l) + '</div></article>';
   }).join('');
 
   $('#projs').addEventListener('click', function (e) {
     var b = e.target.closest('[data-act="vids"]'); if (!b) return;
     var box = b.parentNode.querySelector('.mini'), open = box.hidden;
     box.hidden = !open; b.setAttribute('aria-expanded', String(open)); b.textContent = open ? 'Hide videos' : 'Show videos';
-    box.querySelectorAll('video').forEach(function (v) { if (open) { v.preload = 'auto'; if (reduce || !('IntersectionObserver' in window)) v.setAttribute('controls', ''); } else v.pause(); });
+    box.querySelectorAll('video').forEach(function (v) { if (open) { v.preload = 'auto'; v.muted = true; if (reduce) { v.setAttribute('controls', ''); } else { var pr = v.play(); if (pr && pr.catch) pr.catch(function () { v.setAttribute('controls', ''); }); } } else v.pause(); });
   });
 
   /* ---------- silent looping clips: play while visible ---------- */
